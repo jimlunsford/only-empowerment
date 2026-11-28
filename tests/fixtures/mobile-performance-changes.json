@@ -1,0 +1,350 @@
+{
+  "ops/nginx-static.conf": {
+    "beforeSha256": "e16c4f8107c1de90806126783449ed58f21c192a02a55861223246db0b8a2ffa",
+    "afterSha256": "d0525fc73927c4a7acf3dccab87342ed26ee4c7d66eb9cae204c207c6c589fec",
+    "edits": [
+      {
+        "start": 480,
+        "end": 499,
+        "before": "",
+        "after": "gzip_comp_level 5;\n"
+      },
+      {
+        "start": 1295,
+        "end": 1745,
+        "before": "location ~ ^/fonts/[A-Za-z0-9_.-]+\\.woff2$ { try_files $uri =404; }\n",
+        "after": "# Subsets have content hashes, so an update always gets a new URL. WOFF2 is\n# already compressed. Use expires to preserve inherited security headers.\nlocation ~ \"^/fonts/OEReading(Sans|Serif)-[A-Za-z]+\\.latin\\.[a-f0-9]{12}\\.woff2$\" {\n    expires 1y;\n    try_files $uri =404;\n}\n# Unversioned original fonts revalidate after one day; never cache these for a year.\nlocation ~ ^/fonts/[A-Za-z0-9_.-]+\\.woff2$ {\n    expires 1d;\n    try_files $uri =404;\n}\n"
+      }
+    ]
+  },
+  "package-lock.json": {
+    "beforeSha256": "3c2da74023f144172d05255fa675e440ad06595b59fd591f5c5c4c99fd638fc5",
+    "afterSha256": "6cb159341eb99e1827654b396ed556251dfc68d1f58fbfd1bf3c24e566affa34",
+    "edits": [
+      {
+        "start": 424,
+        "end": 458,
+        "before": "",
+        "after": "        \"lightningcss\": \"1.33.0\",\n"
+      }
+    ]
+  },
+  "package.json": {
+    "beforeSha256": "8cdb79c09882b074c1f1da665fcbf2a8ebfb8619c2225a3dcdb455cbdf37d309",
+    "afterSha256": "0b24054d108479145f39f538fd416e26d8053984a872eb087d76b3c4773b8684",
+    "edits": [
+      {
+        "start": 1058,
+        "end": 1088,
+        "before": "",
+        "after": "    \"lightningcss\": \"1.33.0\",\n"
+      }
+    ]
+  },
+  "scripts/standalone-reading.ts": {
+    "beforeSha256": "c07c7dac3f286431d4c51742f01230e7496f58195acad78a210ec119eb1a8416",
+    "afterSha256": "01a4869ccaaec2cf467d9a22b1095e1531eb96cde454741f33c704409a770010",
+    "edits": [
+      {
+        "start": 0,
+        "end": 69,
+        "before": "",
+        "after": "import fontSubsets from './font-subsets.json' with { type: 'json' };\n"
+      },
+      {
+        "start": 1552,
+        "end": 1698,
+        "before": "        ? ['SourceSerif4-Regular.otf.woff2', 'SourceSans3-Regular.otf.woff2'].map(\n",
+        "after": "        ? [\n            fontSubsets['SourceSerif4-Regular.otf.woff2'],\n            fontSubsets['SourceSans3-Regular.otf.woff2'],\n          ].map(\n"
+      }
+    ]
+  },
+  "src/Rebuild.tsx": {
+    "beforeSha256": "87e8b92e5cdfe6de4e9b8d8c212c61405f270df270612ce9efb821eff08cb650",
+    "afterSha256": "81b77933e3b7ee4f2399fef61a8e35df06e7ab6580230075bd4098de2aa70268",
+    "edits": [
+      {
+        "start": 0,
+        "end": 51,
+        "before": "",
+        "after": "import { FrameworkLinks } from './FrameworkLinks';\n"
+      },
+      {
+        "start": 118,
+        "end": 118,
+        "before": "import { frameworkAuthor, frameworkChoices } from './framework-navigation';\nimport { FrameworkLinks } from './FrameworkLinks';\n",
+        "after": ""
+      },
+      {
+        "start": 214,
+        "end": 214,
+        "before": "import { loopHomeCopy } from './loop-content';\nimport {\n  frameworkOrientation,\n  frameworkPositioning,\n  frameworkPositioningHeading,\n} from './framework-home-content';\nimport { executionHomeCopy } from './execution-content';\n",
+        "after": ""
+      },
+      {
+        "start": 2330,
+        "end": 2330,
+        "before": "\nexport function FrameworkHome() {\n  return (\n    <div class=\"framework-hub\">\n      <div class=\"framework-home-hero\">\n        <div class=\"framework-home-copy\">\n          <header class=\"framework-hub-intro\">\n            <h1 tabIndex={-1}>A place to learn how to live differently.</h1>\n            <p>\n              Work through a complete philosophy, examine decisions in real situations, and take\n              what is useful into your own life. The work belongs to you.\n            </p>\n          </header>\n          <p class=\"framework-author\">\n            {frameworkAuthor[0]}\n            <br />\n            {frameworkAuthor[1]}\n          </p>\n        </div>\n        <nav class=\"framework-chooser\" aria-label=\"Start here if\">\n          <h2>Start here if...</h2>\n          <ul>\n            {frameworkChoices.map((item) => (\n              <li key={item.id}>\n                <a href={'#/' + item.id}>\n                  {item.situation} <span>{item.title}</span>\n                  <span class=\"framework-chooser-arrow\" aria-hidden=\"true\">\n                    →\n                  </span>\n                </a>\n              </li>\n            ))}\n          </ul>\n        </nav>\n      </div>\n      <section class=\"framework-positioning-band\" aria-labelledby=\"framework-positioning-title\">\n        <h2 id=\"framework-positioning-title\">{frameworkPositioningHeading}</h2>\n        <div>\n          <p class=\"framework-positioning\">{frameworkPositioning}</p>\n        </div>\n      </section>\n      <section class=\"framework-orientation\" aria-labelledby=\"framework-orientation-title\">\n        <h2 id=\"framework-orientation-title\">{frameworkOrientation.heading}</h2>\n        <div>\n          <p>{frameworkOrientation.relationship}</p>\n          <p>{frameworkOrientation.choice}</p>\n        </div>\n      </section>\n      <div class=\"framework-options\">\n        <article>\n          <p class=\"framework-kicker\">Values and standards</p>\n          <h2>The PERIOD Code</h2>\n          <p>\n            Six connected values taught through substantial lessons and practical examples:\n            Ownership, Purpose, Resilience, Integrity, Discipline and Empowerment.\n          </p>\n          <a href=\"#/period\">Explore The PERIOD Code</a>\n        </article>\n        <article>\n          <p class=\"framework-kicker\">Rebuilding through action</p>\n          <h2>How to Rebuild Yourself</h2>\n          <p>\n            Understand how standards become structure, repeated proof, self-trust and a life worth\n            showing up for. Six different situations let you test the ideas.\n          </p>\n          <a href=\"#/rebuild\">Explore How to Rebuild Yourself</a>\n        </article>\n        <article>\n          <p class=\"framework-kicker\">Reinforcement through proof</p>\n          <h2>The Discipline Loop</h2>\n          <p>{loopHomeCopy}</p>\n          <a href=\"#/loop\">Explore The Discipline Loop</a>\n        </article>\n        <article>\n          <p class=\"framework-kicker\">From decision to action</p>\n          <h2>Pure Execution Mode</h2>\n          <p>{executionHomeCopy}</p>\n          <a href=\"#/execution\">Explore Pure Execution Mode</a>\n        </article>\n      </div>\n      <p class=\"framework-stage\">No account or submission of private answers is required.</p>\n    </div>\n  );\n}\n",
+        "after": ""
+      },
+      {
+        "start": 4780,
+        "end": 4873,
+        "before": "",
+        "after": "\nexport const hasRebuildSection = (section: string) => Object.hasOwn(rebuildTrees, section);\n"
+      }
+    ]
+  },
+  "src/execution-content.ts": {
+    "beforeSha256": "aef0762d908c2f32062c55c4d41c500ca1ac0053ea0d5ed6231c61bf206face5",
+    "afterSha256": "bd0612cc060aa037a8e3036607dfe8b23c25e3129096bf00c10911fe0d4c073f",
+    "edits": [
+      {
+        "start": 0,
+        "end": 0,
+        "before": "import { workshopScreenIds } from './execution-workshop-content.ts';\n",
+        "after": ""
+      },
+      {
+        "start": 1239,
+        "end": 1374,
+        "before": "export const executionHomeCopy =\n  'Follow one responsibility through the five steps, take over the decisions, then work through a new situation with less guidance. Compare consequences and adjust when the facts call for help, rest or a change of plan.';\nexport const executionOrientationAddition =\n  'Pure Execution Mode teaches how to carry a sound responsibility through hesitation into appropriate action, adjust when the facts change, and follow through honestly.';\n",
+        "after": "export { executionHomeCopy } from './framework-summaries.ts';\nexport { executionOrientationAddition } from './framework-summaries.ts';\n"
+      },
+      {
+        "start": 34360,
+        "end": 34414,
+        "before": "export function executionRoute(fragment: string): string | null {\n  if (fragment === '/execution') return fragment;\n  const screen = /^\\/execution\\/([a-z][a-z-]*)$/.exec(fragment)?.[1];\n  if (screen && workshopScreenIds.includes(screen)) return '/execution';\n  const id = /^\\/execution\\?section=([a-z][a-z0-9-]*)$/.exec(fragment)?.[1];\n  return id && executionTargetIds.includes(id) ? '/execution' : null;\n}\n",
+        "after": "export { executionRoute } from './route-metadata.ts';\n"
+      }
+    ]
+  },
+  "src/framework-home-content.ts": {
+    "beforeSha256": "a54d01f80644a2f3ad393c1b4468d2720cc94a31af520a36a85a1fea603521bd",
+    "afterSha256": "c0d3e55c3ca8b98cd4d93414306bc7622e2426619aa894dcf120beb9dc6004f1",
+    "edits": [
+      {
+        "start": 0,
+        "end": 73,
+        "before": "import { executionOrientationAddition } from './execution-content.ts';\n",
+        "after": "import { executionOrientationAddition } from './framework-summaries.ts';\n"
+      }
+    ]
+  },
+  "src/loop-content.ts": {
+    "beforeSha256": "9a33b7c64602e7cdc59dbc8c16f27ec5db24b8c784cb010e5a44823776dd9179",
+    "afterSha256": "0e24e65982b25ea46683a409e24271902f25375f92ca87ea74789c211c6f96e2",
+    "edits": [
+      {
+        "start": 22762,
+        "end": 22819,
+        "before": "export const loopHomeCopy =\n  'Wanting change can start the work. Repeated action gives you a reason to trust yourself. Learn how pressure becomes a choice, action becomes evidence, and correction keeps one miss from becoming the next pattern.';\n",
+        "after": "export { loopHomeCopy } from './framework-summaries.ts';\n"
+      }
+    ]
+  },
+  "src/loop-state.ts": {
+    "beforeSha256": "21e857780df8af686ecd8c201606f89ad2ef3e671b8bef13f0abf6c17701a3f7",
+    "afterSha256": "6e78582678e124fbeaecaf87ba3673666776a316647c232ff0ace82f63e66c04",
+    "edits": [
+      {
+        "start": 77,
+        "end": 77,
+        "before": "import { loopSectionIds } from './loop-content.ts';\n",
+        "after": ""
+      },
+      {
+        "start": 159,
+        "end": 208,
+        "before": "export function loopRoute(fragment: string): string | null {\n  if (\n    fragment === '/loop' ||\n    fragment === '/loop/practice' ||\n    fragment === '/loop/practice?state=miss'\n  )\n    return fragment;\n  const section = /^\\/loop\\?section=([a-z][a-z0-9-]*)$/.exec(fragment)?.[1];\n  return section && loopSectionIds.some((id) => id === section) ? '/loop' : null;\n}\n",
+        "after": "export { loopRoute } from './route-metadata.ts';\n"
+      }
+    ]
+  },
+  "src/main.tsx": {
+    "beforeSha256": "31c74449ea0baabceff331a23942e7d33f5112974134e3a36206d972206f6315",
+    "afterSha256": "88a8324131191e3bf1cd1c8b8ff8be78780467b965ffdbd24b3317838f1285e1",
+    "edits": [
+      {
+        "start": 0,
+        "end": 457,
+        "before": "import { privacySummary, privacyTracking } from './privacy-content';\n",
+        "after": "import {\n  About,\n  RebuildGuide,\n  hasRebuildSection,\n  Privacy,\n  prepareRoute,\n  Loop,\n  Execution,\n  LoopPractice,\n  PeriodIntro,\n  PeriodOwnership,\n  PeriodUnavailable,\n  PeriodBook,\n  PeriodStandard,\n  PracticeOwnership,\n  PurposeLesson,\n  PurposeEvening,\n  EmpowermentLesson,\n  EmpowermentConversation,\n  DisciplineLesson,\n  DisciplinePattern,\n  IntegrityLesson,\n  IntegrityRecord,\n  ResilienceLesson,\n  ResiliencePressure,\n} from './route-loading';\n"
+      },
+      {
+        "start": 511,
+        "end": 511,
+        "before": "import { About } from './About';\nimport { LegacyDataRemoval } from './LegacyDataRemoval';\n",
+        "after": ""
+      },
+      {
+        "start": 556,
+        "end": 556,
+        "before": "import { SourceNotice } from './SourceNotice';\n",
+        "after": ""
+      },
+      {
+        "start": 702,
+        "end": 802,
+        "before": "import { useRoute } from './use-route';\nimport { RebuildGuide, FrameworkHome } from './Rebuild';\nimport { Loop } from './Loop';\nimport { Execution } from './Execution';\nimport { executionPrivacyCopy } from './execution-content';\n",
+        "after": "import { useRoute, routePath } from './use-route';\nimport { FrameworkHome } from './FrameworkHome';\n"
+      },
+      {
+        "start": 828,
+        "end": 828,
+        "before": "import { LoopPractice } from './LoopPractice';\n",
+        "after": ""
+      },
+      {
+        "start": 849,
+        "end": 849,
+        "before": "import { rebuildTrees } from './rebuild-content';\n",
+        "after": ""
+      },
+      {
+        "start": 898,
+        "end": 898,
+        "before": "import { PeriodIntro, PeriodOwnership, PeriodUnavailable, PeriodBook } from './PeriodLearning';\nimport { PeriodStandard } from './PeriodStandard';\nimport { PracticeOwnership } from './PracticeOwnership';\nimport { PurposeLesson, PurposeEvening } from './Purpose';\n",
+        "after": ""
+      },
+      {
+        "start": 1818,
+        "end": 1818,
+        "before": "import { EmpowermentLesson, EmpowermentConversation } from './Empowerment';\nimport { DisciplineLesson, DisciplinePattern } from './Discipline';\nimport { IntegrityLesson, IntegrityRecord } from './Integrity';\nimport { ResilienceLesson, ResiliencePressure } from './Resilience';\nfunction Privacy() {\n  return (\n    <div class=\"narrow legacy-info\">\n      <PageIntro title=\"Your answers are not ours to collect.\">\n        <p>{privacySummary}</p>\n      </PageIntro>\n      <div class=\"privacy-facts\">\n        <section>\n          <h2>Pure Execution Mode</h2>\n          <p>{executionPrivacyCopy}</p>\n        </section>\n        <section>\n          <h2>The Discipline Loop example</h2>\n          <p>\n            The example has fixed choices and no personal entry fields. Its current choice stays\n            only in page memory. Resetting, leaving the example or reloading discards that choice.\n            Choices do not enter the URL, browser storage or a submission.\n          </p>\n        </section>\n        <section>\n          <h2>What stays in the page</h2>\n          <p>\n            The optional PERIOD Standard Card keeps its draft only in application session memory in\n            this open tab during in-site navigation. It does not enter browser storage. Reloading or\n            closing discards it; copy or print anything you want to keep.\n          </p>\n        </section>\n        <section>\n          <h2>What leaves the browser</h2>\n          <p>\n            Your browser requests the application files from the host. Those requests expose\n            ordinary connection information, such as your IP address and requested file paths. The\n            application has no answer-submission endpoint and does not intentionally send your\n            response over the network.\n          </p>\n          <p>\n            Hosting systems keep operational request logs. Retention depends on the host, provider,\n            and backup policies; deleting old site data does not delete those logs.\n          </p>\n          {__STAGING__ && (\n            <p>\n              The request-log policy rotates daily and retains up to 14 rotated logs. Provider logs\n              and backup retention are separate; this is not a promise that all infrastructure\n              copies disappear after 14 days.\n            </p>\n          )}\n          <p>Answers are not included in ordinary application requests by design.</p>\n        </section>\n        <section>\n          <h2>Tracking and external services</h2>\n          <p>{privacyTracking}</p>\n        </section>\n        <section>\n          <h2>Copy and print are your choice</h2>\n          <p>\n            Copying puts the Standard Card on your device’s clipboard. Your operating system may\n            sync that clipboard. Printing or saving a PDF passes content to your browser and\n            printing system. Clipboard copies, PDFs, printouts, screenshots, and device backups are\n            yours to manage and are not removed by deleting old site data.\n          </p>\n        </section>\n        <section>\n          <h2>The limits matter</h2>\n          <p>\n            This is not encrypted private storage. Shared devices, browser extensions, browser\n            recovery features, screenshots, and a compromised device or host can expose information.\n            No website can prove privacy simply by publishing its source.\n          </p>\n        </section>\n        <p>\n          Questions about privacy or this site can be sent to{' '}\n          <a href=\"mailto:jim@phoenix233.com\">jim@phoenix233.com</a>.\n        </p>\n        <section>\n          <h2>If you used an earlier version of this site</h2>\n          <p>\n            An earlier version may have saved records in this browser profile on this site. This\n            application does not open, read, list, change, or automatically delete those records.\n            The deletion control below accesses only the old storage keys after you confirm.\n          </p>\n          <p>\n            Old records are not encrypted by this application. Someone using this browser profile,\n            an extension, or an older copy of the application may still be able to access them. They\n            remain on their original site origin (scheme, host, and port), with no server recovery,\n            cross-device sync, or transfer between sites.\n          </p>\n          <LegacyDataRemoval />\n        </section>\n        <SourceNotice build={__BUILD__} />\n      </div>\n    </div>\n  );\n}\n",
+        "after": ""
+      },
+      {
+        "start": 3708,
+        "end": 3776,
+        "before": "  const path = useRoute();\n",
+        "after": "  const { path, loading, loadFailed, failedFragment } = useRoute();\n"
+      },
+      {
+        "start": 6011,
+        "end": 6056,
+        "before": "    content = Object.hasOwn(rebuildTrees, section) ? (\n",
+        "after": "    content = hasRebuildSection(section) ? (\n"
+      },
+      {
+        "start": 11870,
+        "end": 11911,
+        "before": "",
+        "after": "        aria-busy={loading || undefined}\n"
+      },
+      {
+        "start": 12176,
+        "end": 12742,
+        "before": "",
+        "after": "        {loading && (\n          <p class=\"sr-only\" role=\"status\">\n            Loading page…\n          </p>\n        )}\n        {loadFailed && (\n          <div role=\"alert\">\n            <p>That page could not load. Your work is still in this tab.</p>\n            <a href={'#' + failedFragment} target=\"_blank\" rel=\"noopener noreferrer\">\n              Try page in a new tab\n            </a>{' '}\n            <a href=\"/read/index.html\" target=\"_blank\" rel=\"noopener noreferrer\">\n              Open reading editions (new tab)\n            </a>\n          </div>\n        )}\n"
+      },
+      {
+        "start": 16039,
+        "end": 16551,
+        "before": "function mount() {\n",
+        "after": "async function mount() {\n  // Keep the complete native reading until the requested route is ready. A reader\n  // can follow another native link while the first module is still in flight.\n  let fragment;\n  do {\n    fragment = location.hash.slice(1);\n    const pending = prepareRoute(routePath(fragment));\n    if (pending) {\n      try {\n        await pending;\n      } catch {\n        return; // A failed enhancement leaves all native readings usable.\n      }\n    }\n  } while (fragment !== location.hash.slice(1));\n"
+      }
+    ]
+  },
+  "src/period.css": {
+    "beforeSha256": "d53ad6a6559735813a6e2861a3a861f0467e883c5715d9bb96d24789981f2609",
+    "afterSha256": "be6796f7e9571bc44a05084ecde0e5d2e8d2be5fe1d7620911b7b3624a589dc5",
+    "edits": [
+      {
+        "start": 40572,
+        "end": 42954,
+        "before": "",
+        "after": "/* Latin font subsets. Full originals above retain all other glyphs. */\n@font-face {\n  font-family: 'Source Sans';\n  src: url('/fonts/OEReadingSans-Regular.latin.2314b40b9dd6.woff2') format('woff2');\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n  unicode-range:\n    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-036F, U+2000-206F,\n    U+2074, U+20AC, U+2122, U+2190-21FF, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: 'Source Sans';\n  src: url('/fonts/OEReadingSans-Semibold.latin.f56259b5bc11.woff2') format('woff2');\n  font-weight: 600;\n  font-style: normal;\n  font-display: swap;\n  unicode-range:\n    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-036F, U+2000-206F,\n    U+2074, U+20AC, U+2122, U+2190-21FF, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: 'Source Sans';\n  src: url('/fonts/OEReadingSans-Bold.latin.b17421a7a049.woff2') format('woff2');\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n  unicode-range:\n    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-036F, U+2000-206F,\n    U+2074, U+20AC, U+2122, U+2190-21FF, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: 'Source Serif';\n  src: url('/fonts/OEReadingSerif-Regular.latin.f30150842c3a.woff2') format('woff2');\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n  unicode-range:\n    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-036F, U+2000-206F,\n    U+2074, U+20AC, U+2122, U+2190-21FF, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: 'Source Serif';\n  src: url('/fonts/OEReadingSerif-Semibold.latin.cbe996c45d4c.woff2') format('woff2');\n  font-weight: 600;\n  font-style: normal;\n  font-display: swap;\n  unicode-range:\n    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-036F, U+2000-206F,\n    U+2074, U+20AC, U+2122, U+2190-21FF, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: 'Source Serif';\n  src: url('/fonts/OEReadingSerif-It.latin.f3562bad8cdc.woff2') format('woff2');\n  font-weight: 400;\n  font-style: italic;\n  font-display: swap;\n  unicode-range:\n    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-036F, U+2000-206F,\n    U+2074, U+20AC, U+2122, U+2190-21FF, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n"
+      }
+    ]
+  },
+  "src/use-route.ts": {
+    "beforeSha256": "6c696c1cb3c6fbfbbd16bcfc158e06c2752af195a353b68fd1f618710382ac34",
+    "afterSha256": "8b1901ab2abd3d9cca0ff20dae388cf92c0e1a64e1fd33fda9fe1680dba2ee5c",
+    "edits": [
+      {
+        "start": 199,
+        "end": 309,
+        "before": "import { loopRoute } from './loop-state';\nimport { executionRoute } from './execution-content';\n",
+        "after": "import { loopRoute, executionRoute } from './route-metadata';\nimport { prepareRoute } from './route-loading';\n"
+      },
+      {
+        "start": 2591,
+        "end": 2669,
+        "before": "",
+        "after": "export const routePath = (fragment: string) => anchorRoute(fragment) || '/';\n\n"
+      },
+      {
+        "start": 3399,
+        "end": 3685,
+        "before": "  const path = anchorRoute(fragment) || '/';\n",
+        "after": "  const path = routePath(fragment);\n  const [loading, setLoading] = useState(false);\n  const [loadFailed, setLoadFailed] = useState(false);\n  const [failedFragment, setFailedFragment] = useState('');\n  const displayedFragment = useRef(fragment);\n  displayedFragment.current = fragment;\n"
+      },
+      {
+        "start": 3915,
+        "end": 4945,
+        "before": "",
+        "after": "    let request = 0;\n    let disposed = false;\n    const showFragment = (next: string) => {\n      const currentRequest = ++request;\n      const pending = prepareRoute(routePath(next));\n      setLoading(Boolean(pending));\n      setLoadFailed(false);\n      if (!pending) setFragment(next);\n      else\n        void pending.then(\n          () => {\n            if (!disposed && request === currentRequest) {\n              setFragment(next);\n              setLoading(false);\n            }\n          },\n          () => {\n            // Keep the current page and all memory-only drafts intact. A reload\n            // here would discard private work just because a module failed.\n            if (!disposed && request === currentRequest) {\n              setLoading(false);\n              setLoadFailed(true);\n              setFailedFragment(next);\n              currentFragment = displayedFragment.current;\n              history.replaceState({ oeNavigation: entry }, '', '#' + currentFragment);\n            }\n          },\n        );\n    };\n"
+      },
+      {
+        "start": 5728,
+        "end": 5943,
+        "before": "    const save = (focus = document.activeElement as HTMLElement | null) =>\n",
+        "after": "    const save = (focus = document.activeElement as HTMLElement | null) => {\n      // A pending destination has no rendered viewport to remember yet.\n      if (currentFragment !== displayedFragment.current) return;\n"
+      },
+      {
+        "start": 6157,
+        "end": 6164,
+        "before": "",
+        "after": "    };\n"
+      },
+      {
+        "start": 7367,
+        "end": 7397,
+        "before": "      setFragment(fragment);\n",
+        "after": "      showFragment(fragment);\n"
+      },
+      {
+        "start": 8142,
+        "end": 8179,
+        "before": "      setFragment(currentFragment);\n",
+        "after": "      showFragment(currentFragment);\n"
+      },
+      {
+        "start": 8306,
+        "end": 8329,
+        "before": "",
+        "after": "      disposed = true;\n"
+      },
+      {
+        "start": 11952,
+        "end": 12008,
+        "before": "  return path;\n",
+        "after": "  return { path, loading, loadFailed, failedFragment };\n"
+      }
+    ]
+  },
+  "vite.config.ts": {
+    "beforeSha256": "f178eea2e729567cb9e81e980a9e523a7e7f35ad18dec7a5129284653562fb9b",
+    "afterSha256": "317df0ef56e50643998823233e532a525171bd36876819a246f110e0918d0d8e",
+    "edits": [
+      {
+        "start": 0,
+        "end": 58,
+        "before": "",
+        "after": "import { transform as transformCss } from 'lightningcss';\n"
+      },
+      {
+        "start": 12755,
+        "end": 13462,
+        "before": "",
+        "after": "    {\n      name: 'minify-reading-styles',\n      enforce: 'post',\n      generateBundle: {\n        order: 'post',\n        handler(_options, bundle) {\n          for (const asset of Object.values(bundle)) {\n            if (asset.type !== 'asset' || !/^read\\/.*\\.css$/.test(asset.fileName)) continue;\n            asset.source = transformCss({\n              filename: asset.fileName,\n              code: Buffer.from(asset.source),\n              minify: true,\n              targets: {\n                chrome: 109 << 16,\n                edge: 109 << 16,\n                firefox: 115 << 16,\n                safari: (16 << 16) | (4 << 8),\n              },\n            }).code;\n          }\n        },\n      },\n    },\n"
+      },
+      {
+        "start": 13478,
+        "end": 14187,
+        "before": "",
+        "after": "    // Chromium with scripts disabled aborts modulepreload requests. Let the\n    // entry's native imports load its runtime only when enhancement is enabled.\n    modulePreload: {\n      // Native ESM works across all supported browsers. A fetch-based preload\n      // polyfill would violate connect-src 'none' on older WebKit.\n      polyfill: false,\n      resolveDependencies: (_filename, dependencies, context) =>\n        context.hostType === 'html' ? [] : dependencies,\n    },\n    // Keep every chunk compatible with the production /assets/ allowlist.\n    rolldownOptions: {\n      output: {\n        chunkFileNames: (chunk) => `assets/${chunk.name.replace(/[^A-Za-z0-9_-]/g, '-')}-[hash].js`,\n      },\n    },\n"
+      }
+    ]
+  }
+}

@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { homepageAnchors } from './period-homepage-content';
 import { disciplineAnchorRoute } from './period-discipline-navigation';
-import { loopRoute } from './loop-state';
-import { executionRoute } from './execution-content';
+import { loopRoute, executionRoute } from './route-metadata';
+import { prepareRoute } from './route-loading';
 // The root fallback contains these reading anchors when scripts are unavailable.
 // With scripts running, the same ordinary links open their complete app lessons.
 const readingRoutes: Record<string, string> = {
@@ -48,6 +48,8 @@ const anchorTarget = (fragment: string) => {
   const appAnchor = Object.entries(homepageAnchors).find(([, native]) => native === fragment)?.[0];
   return document.getElementById(appAnchor || fragment);
 };
+export const routePath = (fragment: string) => anchorRoute(fragment) || '/';
+
 // Only a public navigation index enters history. Positions and focus stay in page memory.
 export function useRoute() {
   // Firefox can restore the original fragment's focus after pageshow, even if
@@ -63,12 +65,46 @@ export function useRoute() {
         }),
   );
   const [fragment, setFragment] = useState(() => location.hash.slice(1));
-  const path = anchorRoute(fragment) || '/';
+  const path = routePath(fragment);
+  const [loading, setLoading] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [failedFragment, setFailedFragment] = useState('');
+  const displayedFragment = useRef(fragment);
+  displayedFragment.current = fragment;
   const first = useRef(true);
   const aligningSection = useRef(false);
   const returnFrom = useRef<string | null>(null);
   const restoring = useRef<{ y: number; focus: HTMLElement | null } | null>(null);
   useLayoutEffect(() => {
+    let request = 0;
+    let disposed = false;
+    const showFragment = (next: string) => {
+      const currentRequest = ++request;
+      const pending = prepareRoute(routePath(next));
+      setLoading(Boolean(pending));
+      setLoadFailed(false);
+      if (!pending) setFragment(next);
+      else
+        void pending.then(
+          () => {
+            if (!disposed && request === currentRequest) {
+              setFragment(next);
+              setLoading(false);
+            }
+          },
+          () => {
+            // Keep the current page and all memory-only drafts intact. A reload
+            // here would discard private work just because a module failed.
+            if (!disposed && request === currentRequest) {
+              setLoading(false);
+              setLoadFailed(true);
+              setFailedFragment(next);
+              currentFragment = displayedFragment.current;
+              history.replaceState({ oeNavigation: entry }, '', '#' + currentFragment);
+            }
+          },
+        );
+    };
     let entry = Number.isSafeInteger(history.state?.oeNavigation)
       ? Number(history.state.oeNavigation)
       : 0;
@@ -82,12 +118,15 @@ export function useRoute() {
     history.replaceState({ oeNavigation: entry }, '', location.href);
     // Scroll events may arrive after popstate in WebKit. Snapshot the current viewport
     // before changing the rendered route, rather than using a deferred event's value.
-    const save = (focus = document.activeElement as HTMLElement | null) =>
+    const save = (focus = document.activeElement as HTMLElement | null) => {
+      // A pending destination has no rendered viewport to remember yet.
+      if (currentFragment !== displayedFragment.current) return;
       positions.set(`${entry}:${currentFragment}`, {
         y: scrollY,
         // Firefox can clear focus to the body before it delivers popstate.
         focus: focus === document.body ? null : focus,
       });
+    };
     const onClick = (event: MouseEvent) => {
       if (
         event.defaultPrevented ||
@@ -118,7 +157,7 @@ export function useRoute() {
       history.pushState({ oeNavigation: entry }, '', '#' + fragment);
       history.scrollRestoration = 'manual';
       currentFragment = fragment;
-      setFragment(fragment);
+      showFragment(fragment);
     };
     const onHistory = () => {
       // A destination waiting for fonts has no settled position to restore yet.
@@ -135,11 +174,12 @@ export function useRoute() {
         restoring.current = null;
       }
       currentFragment = location.hash.slice(1);
-      setFragment(currentFragment);
+      showFragment(currentFragment);
     };
     document.addEventListener('click', onClick);
     window.addEventListener('popstate', onHistory);
     return () => {
+      disposed = true;
       document.removeEventListener('click', onClick);
       window.removeEventListener('popstate', onHistory);
       history.scrollRestoration = previousRestoration;
@@ -221,5 +261,5 @@ export function useRoute() {
       else window.scrollTo(0, 0);
     }
   }, [path, fragment]);
-  return path;
+  return { path, loading, loadFailed, failedFragment };
 }

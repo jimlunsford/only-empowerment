@@ -35,6 +35,22 @@ function verify(dir) {
     '404.css',
   ])
     assert.ok(entries.some(([, name]) => name === file));
+  for (const [, file] of entries) {
+    if (file.startsWith('assets/'))
+      assert.match(
+        file,
+        /^assets\/[A-Za-z0-9_-]+\.(js|css)$/,
+        'Every chunk must match the production nginx asset allowlist.',
+      );
+  }
+  for (const [, file] of entries) {
+    if (file.endsWith('.js'))
+      assert.doesNotMatch(
+        readFileSync(join(dir, file), 'utf8'),
+        /\bfetch\s*\(/,
+        'No fetch-based modulepreload polyfill under connect-src none.',
+      );
+  }
   const errorPage = readFileSync(join(dir, '404.html'), 'utf8');
   assert.match(errorPage, /href="\/"/);
   assert.match(errorPage, /href="\/read\/index.html"/);

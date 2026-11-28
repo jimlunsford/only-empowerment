@@ -1,26 +1,39 @@
-import { privacySummary, privacyTracking } from './privacy-content';
+import {
+  About,
+  RebuildGuide,
+  hasRebuildSection,
+  Privacy,
+  prepareRoute,
+  Loop,
+  Execution,
+  LoopPractice,
+  PeriodIntro,
+  PeriodOwnership,
+  PeriodUnavailable,
+  PeriodBook,
+  PeriodStandard,
+  PracticeOwnership,
+  PurposeLesson,
+  PurposeEvening,
+  EmpowermentLesson,
+  EmpowermentConversation,
+  DisciplineLesson,
+  DisciplinePattern,
+  IntegrityLesson,
+  IntegrityRecord,
+  ResilienceLesson,
+  ResiliencePressure,
+} from './route-loading';
 import { founderLinks } from './site-footer-content';
-import { About } from './About';
-import { LegacyDataRemoval } from './LegacyDataRemoval';
 import { SiteNotices } from './SiteNotices';
-import { SourceNotice } from './SourceNotice';
 import { render } from 'preact';
 import { useLayoutEffect, useState } from 'preact/hooks';
 import { trackFocusModality } from './focus-modality';
-import { useRoute } from './use-route';
-import { RebuildGuide, FrameworkHome } from './Rebuild';
-import { Loop } from './Loop';
-import { Execution } from './Execution';
-import { executionPrivacyCopy } from './execution-content';
+import { useRoute, routePath } from './use-route';
+import { FrameworkHome } from './FrameworkHome';
 import './execution.css';
-import { LoopPractice } from './LoopPractice';
 import './loop.css';
-import { rebuildTrees } from './rebuild-content';
 import type { RebuildSection } from './Rebuild';
-import { PeriodIntro, PeriodOwnership, PeriodUnavailable, PeriodBook } from './PeriodLearning';
-import { PeriodStandard } from './PeriodStandard';
-import { PracticeOwnership } from './PracticeOwnership';
-import { PurposeLesson, PurposeEvening } from './Purpose';
 import { newPurposeSession } from './period-purpose-content';
 import { newPracticeSession, practiceViews } from './period-practice-content';
 import { newPeriodSession, enterPeriodExercise, hasPeriodDraft } from './period-standard-model';
@@ -44,103 +57,6 @@ import './rebuild-source-scoped.css';
 import './rebuild-app.css';
 import './focus-modality.css';
 import './about.css';
-import { EmpowermentLesson, EmpowermentConversation } from './Empowerment';
-import { DisciplineLesson, DisciplinePattern } from './Discipline';
-import { IntegrityLesson, IntegrityRecord } from './Integrity';
-import { ResilienceLesson, ResiliencePressure } from './Resilience';
-function Privacy() {
-  return (
-    <div class="narrow legacy-info">
-      <PageIntro title="Your answers are not ours to collect.">
-        <p>{privacySummary}</p>
-      </PageIntro>
-      <div class="privacy-facts">
-        <section>
-          <h2>Pure Execution Mode</h2>
-          <p>{executionPrivacyCopy}</p>
-        </section>
-        <section>
-          <h2>The Discipline Loop example</h2>
-          <p>
-            The example has fixed choices and no personal entry fields. Its current choice stays
-            only in page memory. Resetting, leaving the example or reloading discards that choice.
-            Choices do not enter the URL, browser storage or a submission.
-          </p>
-        </section>
-        <section>
-          <h2>What stays in the page</h2>
-          <p>
-            The optional PERIOD Standard Card keeps its draft only in application session memory in
-            this open tab during in-site navigation. It does not enter browser storage. Reloading or
-            closing discards it; copy or print anything you want to keep.
-          </p>
-        </section>
-        <section>
-          <h2>What leaves the browser</h2>
-          <p>
-            Your browser requests the application files from the host. Those requests expose
-            ordinary connection information, such as your IP address and requested file paths. The
-            application has no answer-submission endpoint and does not intentionally send your
-            response over the network.
-          </p>
-          <p>
-            Hosting systems keep operational request logs. Retention depends on the host, provider,
-            and backup policies; deleting old site data does not delete those logs.
-          </p>
-          {__STAGING__ && (
-            <p>
-              The request-log policy rotates daily and retains up to 14 rotated logs. Provider logs
-              and backup retention are separate; this is not a promise that all infrastructure
-              copies disappear after 14 days.
-            </p>
-          )}
-          <p>Answers are not included in ordinary application requests by design.</p>
-        </section>
-        <section>
-          <h2>Tracking and external services</h2>
-          <p>{privacyTracking}</p>
-        </section>
-        <section>
-          <h2>Copy and print are your choice</h2>
-          <p>
-            Copying puts the Standard Card on your device’s clipboard. Your operating system may
-            sync that clipboard. Printing or saving a PDF passes content to your browser and
-            printing system. Clipboard copies, PDFs, printouts, screenshots, and device backups are
-            yours to manage and are not removed by deleting old site data.
-          </p>
-        </section>
-        <section>
-          <h2>The limits matter</h2>
-          <p>
-            This is not encrypted private storage. Shared devices, browser extensions, browser
-            recovery features, screenshots, and a compromised device or host can expose information.
-            No website can prove privacy simply by publishing its source.
-          </p>
-        </section>
-        <p>
-          Questions about privacy or this site can be sent to{' '}
-          <a href="mailto:jim@phoenix233.com">jim@phoenix233.com</a>.
-        </p>
-        <section>
-          <h2>If you used an earlier version of this site</h2>
-          <p>
-            An earlier version may have saved records in this browser profile on this site. This
-            application does not open, read, list, change, or automatically delete those records.
-            The deletion control below accesses only the old storage keys after you confirm.
-          </p>
-          <p>
-            Old records are not encrypted by this application. Someone using this browser profile,
-            an extension, or an older copy of the application may still be able to access them. They
-            remain on their original site origin (scheme, host, and port), with no server recovery,
-            cross-device sync, or transfer between sites.
-          </p>
-          <LegacyDataRemoval />
-        </section>
-        <SourceNotice build={__BUILD__} />
-      </div>
-    </div>
-  );
-}
 function NotFound({ path }: { path: string }) {
   const retired = new Set([
     '/tools',
@@ -198,7 +114,7 @@ function App() {
     document.addEventListener('keydown', closeMenu);
     return () => document.removeEventListener('keydown', closeMenu);
   }, []);
-  const path = useRoute();
+  const { path, loading, loadFailed, failedFragment } = useRoute();
   const editorial = path === '/period' || path.startsWith('/period/');
   const [periodSession, setPeriodSession] = useState(newPeriodSession);
   const [practiceSession, setPracticeSession] = useState(newPracticeSession);
@@ -233,7 +149,7 @@ function App() {
   else if (path === '/rebuild') content = <RebuildGuide section="index" />;
   else if (path.startsWith('/rebuild/')) {
     const section = path.slice('/rebuild/'.length);
-    content = Object.hasOwn(rebuildTrees, section) ? (
+    content = hasRebuildSection(section) ? (
       <RebuildGuide section={section as RebuildSection} key={section} />
     ) : (
       <NotFound path={path} />
@@ -395,6 +311,7 @@ function App() {
         id="main"
         tabIndex={-1}
         class="site-main"
+        aria-busy={loading || undefined}
         onClick={(e) => {
           const link = (e.target as Element).closest('a');
           if (link?.href === periodBook.url && hasPeriodDraft(periodSession.draft)) {
@@ -403,6 +320,22 @@ function App() {
           }
         }}
       >
+        {loading && (
+          <p class="sr-only" role="status">
+            Loading page…
+          </p>
+        )}
+        {loadFailed && (
+          <div role="alert">
+            <p>That page could not load. Your work is still in this tab.</p>
+            <a href={'#' + failedFragment} target="_blank" rel="noopener noreferrer">
+              Try page in a new tab
+            </a>{' '}
+            <a href="/read/index.html" target="_blank" rel="noopener noreferrer">
+              Open reading editions (new tab)
+            </a>
+          </div>
+        )}
         {content}
         {bookExit && (
           <ConfirmDialog
@@ -497,7 +430,21 @@ function App() {
     </div>
   );
 }
-function mount() {
+async function mount() {
+  // Keep the complete native reading until the requested route is ready. A reader
+  // can follow another native link while the first module is still in flight.
+  let fragment;
+  do {
+    fragment = location.hash.slice(1);
+    const pending = prepareRoute(routePath(fragment));
+    if (pending) {
+      try {
+        await pending;
+      } catch {
+        return; // A failed enhancement leaves all native readings usable.
+      }
+    }
+  } while (fragment !== location.hash.slice(1));
   render(<App />, document.getElementById('app')!);
   // Remove the complete native reading only after enhancement succeeds.
   document.getElementById('educational-fallback')?.remove();

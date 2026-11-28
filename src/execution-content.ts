@@ -1,4 +1,3 @@
-import { workshopScreenIds } from './execution-workshop-content.ts';
 // Work 80: educational adaptation of the checksum-verified Pure Execution Mode.
 // Source-row identifiers support editorial review; they are never interface labels.
 export type ExecutionText = {
@@ -38,10 +37,8 @@ const heading = (text: string, target?: string): ExecutionBlock => ({
 
 export const executionTitle = 'Pure Execution Mode';
 export const executionBookUrl = 'https://jimlunsford.com/pure-execution-mode/';
-export const executionHomeCopy =
-  'Follow one responsibility through the five steps, take over the decisions, then work through a new situation with less guidance. Compare consequences and adjust when the facts call for help, rest or a change of plan.';
-export const executionOrientationAddition =
-  'Pure Execution Mode teaches how to carry a sound responsibility through hesitation into appropriate action, adjust when the facts change, and follow through honestly.';
+export { executionHomeCopy } from './framework-summaries.ts';
+export { executionOrientationAddition } from './framework-summaries.ts';
 export const executionPrivacyCopy =
   'Pure Execution Mode uses fixed illustrative choices kept only in memory while its workshop is open. Refreshing, restarting or leaving clears them. Screen addresses contain no choices. There are no personal answer fields, submissions or stored practice results.';
 export const executionSteps = [
@@ -613,13 +610,7 @@ export const executionTargetIds = [
   ...executionSections.map((section) => section.id),
   ...executionSteps.map((step) => step.id),
 ];
-export function executionRoute(fragment: string): string | null {
-  if (fragment === '/execution') return fragment;
-  const screen = /^\/execution\/([a-z][a-z-]*)$/.exec(fragment)?.[1];
-  if (screen && workshopScreenIds.includes(screen)) return '/execution';
-  const id = /^\/execution\?section=([a-z][a-z0-9-]*)$/.exec(fragment)?.[1];
-  return id && executionTargetIds.includes(id) ? '/execution' : null;
-}
+export { executionRoute } from './route-metadata.ts';
 export function executionTexts(): ExecutionText[] {
   return executionSections.flatMap((section) =>
     section.blocks.flatMap((block) =>

@@ -12,7 +12,7 @@ test('current public copy discloses no analytics or tracking without future spec
     ),
   );
   assert.ok(copy.includes('No AI service or remote fonts are used.'));
-  for (const path of ['src/main.tsx', 'scripts/privacy-reading.ts']) {
+  for (const path of ['src/Privacy.tsx', 'scripts/privacy-reading.ts']) {
     const source = read(path);
     assert.ok(source.includes('privacyTracking'));
     assert.doesNotMatch(source, /in this build|Production is planned|Any future analytics/);

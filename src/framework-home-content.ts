@@ -1,4 +1,4 @@
-import { executionOrientationAddition } from './execution-content.ts';
+import { executionOrientationAddition } from './framework-summaries.ts';
 // Accepted D72-01/D72-04 wording plus the exact Work 80 S01 addition.
 export const frameworkOrientation = {
   heading: 'Where to start',

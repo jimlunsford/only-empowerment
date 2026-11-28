@@ -81,7 +81,7 @@ test('six lessons retain their full paragraphs, common geometry and distinct tre
     for (const [index, value] of values.entries()) {
       await page.goto('/#/period/values/' + value);
       await page.evaluate(() => document.fonts.ready);
-      const shell = page.locator('.value-lesson');
+      const shell = page.locator('#app .value-lesson');
       await expect(shell).toBeVisible();
       const expected = paragraphs[value];
       const text = await shell.locator('.lesson-copy').textContent();
@@ -150,7 +150,8 @@ test('new lesson composition supports tablet, keyboard, text enlargement, spacin
   for (const value of values) {
     await page.setViewportSize({ width: 800, height: 1000 });
     await page.goto('/#/period/values/' + value);
-    const shell = page.locator('.value-lesson');
+    const shell = page.locator('#app .value-lesson');
+    await expect(shell.locator('.period-sequence')).toBeVisible();
     expect((await shell.locator('.period-sequence').boundingBox())!.width).toBeCloseTo(220, 0);
     await page.setViewportSize({ width: 320, height: 1000 });
     await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));

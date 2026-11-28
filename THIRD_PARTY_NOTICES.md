@@ -1,6 +1,6 @@
 # Third-party notices
 
-The application bundles Preact 10.29.8. Its license is reproduced below. All four frameworks self-host unmodified Source Serif 4 and Source Sans 3 font files under the SIL Open Font License 1.1. No stock imagery, icon library, or external framework article text is bundled. The OE favicon and wordmark are original project assets.
+The application bundles Preact 10.29.8. Its license is reproduced below. All four frameworks self-host the original Source Serif 4 and Source Sans 3 font files and derived Latin subsets under the SIL Open Font License 1.1. The subsets use the internal family names OE Reading Serif and OE Reading Sans; the originals remain available for other glyphs. Subset generation is recorded in scripts/subset-fonts.py. No stock imagery, icon library, or external framework article text is bundled. The OE favicon and wordmark are original project assets.
 
 Build/test dependencies retain their respective licenses and are not part of the browser runtime. Exact dependency versions and integrity hashes are recorded in package-lock.json.
 
@@ -32,7 +32,7 @@ SOFTWARE.
 
 Source: https://github.com/adobe-fonts/source-serif
 
-Unmodified font files, also accompanied by this notice under public/fonts.
+Original font files and derived Latin subsets, also accompanied by the license under public/fonts.
 
 Copyright 2014 - 2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.
 
@@ -132,7 +132,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 Source: https://github.com/adobe-fonts/source-sans
 
-Unmodified font files, also accompanied by this notice under public/fonts.
+Original font files and derived Latin subsets, also accompanied by the license under public/fonts.
 
 Copyright 2010-2024 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.
 
