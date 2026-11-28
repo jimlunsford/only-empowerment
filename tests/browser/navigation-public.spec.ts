@@ -48,6 +48,7 @@ const routes = [
   '/saved',
   '/approach',
   '/privacy',
+  '/about',
   ...tools.map((t) => '/tools/' + t),
   '/missing',
 ];
@@ -124,6 +125,7 @@ test('all public and retired hash routes retain educational navigation without l
     await expect(
       footer(page).getByRole('navigation', { name: 'About this site' }).getByRole('link'),
     ).toHaveText([
+      'About',
       'The PERIOD Code',
       'How to Rebuild Yourself',
       'The Discipline Loop',

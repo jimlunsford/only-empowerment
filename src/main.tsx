@@ -1,5 +1,6 @@
 import { privacySummary, privacyTracking } from './privacy-content';
 import { founderLinks } from './site-footer-content';
+import { About } from './About';
 import { LegacyDataRemoval } from './LegacyDataRemoval';
 import { SiteNotices } from './SiteNotices';
 import { SourceNotice } from './SourceNotice';
@@ -42,6 +43,7 @@ import './site-footer.css';
 import './rebuild-source-scoped.css';
 import './rebuild-app.css';
 import './focus-modality.css';
+import './about.css';
 import { EmpowermentLesson, EmpowermentConversation } from './Empowerment';
 import { DisciplineLesson, DisciplinePattern } from './Discipline';
 import { IntegrityLesson, IntegrityRecord } from './Integrity';
@@ -264,6 +266,7 @@ function App() {
     content = <PeriodStandard session={periodSession} setSession={setPeriodSession} />;
   else if (path === '/period/book') content = <PeriodBook standalone />;
   else if (path === '/privacy') content = <Privacy />;
+  else if (path === '/about') content = <About />;
   else content = <NotFound path={path} />;
   const headerLinks = (
     <>
@@ -419,6 +422,9 @@ function App() {
         </div>
         <nav class="footer-group" aria-label="About this site">
           <h2>About this site</h2>
+          <a href="#/about" aria-current={path === '/about' ? 'page' : undefined}>
+            About
+          </a>
           <a href="#/period">The PERIOD Code</a>
           <a href="#/rebuild">How to Rebuild Yourself</a>
           <a href="#/loop">The Discipline Loop</a>
@@ -478,7 +484,7 @@ function App() {
                 ? 'execution'
                 : path.startsWith('/loop')
                   ? 'loop'
-                  : path === '/' || path === '/privacy'
+                  : path === '/' || path === '/privacy' || path === '/about'
                     ? 'combined'
                     : 'period'
           }

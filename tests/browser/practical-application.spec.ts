@@ -242,7 +242,7 @@ for (const mode of ['normal', 'disabled', 'failed'] as const) {
           '/#/period/standard',
         );
         await expect(page.locator('.footer-app-note')).toHaveText(
-          'Optional Standard Card requires JavaScript. Privacy & source and these readings do not.',
+          'About and Optional Standard Card require JavaScript. Privacy & source and these readings do not.',
         );
       } else {
         // Incoming native links use the alias; this does not add an application control.
