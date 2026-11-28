@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 const paths = [
   '/',
   '/read/index.html',
+  '/read/about.html',
   '/read/privacy.html',
   '/read/rebuild.html',
   '/read/loop.html',

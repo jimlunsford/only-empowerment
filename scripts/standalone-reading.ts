@@ -8,7 +8,7 @@ import type { FooterBuild } from '../src/site-footer-content.ts';
 
 // The same fixed teaching sources used in the application generate static pages.
 // No personal data, application scripts or runtime HTML injection.
-const shell = (
+export const shell = (
   title: string,
   page: ReadingPage,
   body: string,
@@ -163,7 +163,7 @@ export function readingIndex(build?: FooterBuild, staging = true) {
     '<h2>Practice on paper</h2><p><a href="/read/standard.html">Use the standard on paper</a>.</p>',
     '<h2>The Discipline Loop</h2><p><a href="/read/loop.html">Complete teaching and every outcome</a>.</p><p><a href="/read/loop-practice.html">The complete pressure-point example</a>.</p>',
     '<h2>Pure Execution Mode</h2><p><a href="/read/execution.html">Complete teaching, worked examples and explanations</a>.</p>',
-    '</nav></div>',
+    '</nav><p><a href="/read/about.html">About Only Empowerment</a> · <a href="/read/privacy.html">Privacy &amp; source</a></p></div>',
   ].join('');
   return shell(
     'Complete text-only readings',

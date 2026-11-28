@@ -1,3 +1,4 @@
+import { aboutReading } from './scripts/about-reading.ts';
 import { writeSitemap } from './scripts/seo.ts';
 import { assertPublicModules } from './scripts/public-boundary.ts';
 import { staticFooter } from './scripts/site-footer.ts';
@@ -156,6 +157,7 @@ export default defineConfig({
             ['/read/loop.html', () => loopReading(metadata, staging)],
             ['/read/loop-practice.html', () => loopReading(metadata, staging, true)],
             ['/read/loop.css', () => loopStyles()],
+            ['/read/about.html', () => aboutReading(metadata, staging)],
             ['/read/index.html', () => readingIndex(metadata, staging)],
             ['/read/ownership.html', () => ownershipReading(metadata, staging)],
             ['/read/purpose.html', () => purposeReading(metadata, staging)],
@@ -233,6 +235,7 @@ export default defineConfig({
           ['read/loop.html', loopReading(metadata, staging)],
           ['read/loop-practice.html', loopReading(metadata, staging, true)],
           ['read/loop.css', loopStyles()],
+          ['read/about.html', aboutReading(metadata, staging)],
           ['read/index.html', readingIndex(metadata, staging)],
           ['read/ownership.html', ownershipReading(metadata, staging)],
           ['read/purpose.html', purposeReading(metadata, staging)],

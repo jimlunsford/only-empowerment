@@ -203,3 +203,125 @@ test('static footer opens About and an existing Standard Card survives the visit
     'SYNTHETIC ABOUT: Keep this draft in the open tab.',
   );
 });
+
+test('About reading preserves every text block and link without JavaScript', async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  await page.goto('/#/about');
+  const blocks = 'h1, h2, p:not(.about-reading-link)';
+  const normalize = (values: string[]) => values.map((value) => value.replace(/\s+/g, ' ').trim());
+  const expected = normalize(await page.locator('.about-page').locator(blocks).allTextContents());
+  const edition = page.getByRole('link', { name: 'Open the complete reading edition (new tab)' });
+  await expect(edition).toHaveAttribute('href', '/read/about.html');
+  await expect(edition).toHaveAttribute('target', '_blank');
+  await expect(edition).toHaveAttribute('rel', 'noopener noreferrer');
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  try {
+    const reader = await context.newPage();
+    expect((await reader.goto('/read/about.html'))?.status()).toBe(200);
+    const article = reader.getByRole('article', { name: 'About Only Empowerment' });
+    expect(normalize(await article.locator(blocks).allTextContents())).toEqual(expected);
+    await expect(article.locator('input, textarea, select, button, form, details')).toHaveCount(0);
+    await expect(reader.locator('script:not([src="/read/navigation.js"])')).toHaveCount(0);
+    await expect(reader.locator('head link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
+    await expect(reader.locator('head link[rel="stylesheet"]')).toHaveAttribute(
+      'href',
+      '/read/resilience.css',
+    );
+    const links = await article.locator('a').evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        text: node.textContent?.replace(/\s+/g, ' ').trim(),
+        href: node.getAttribute('href'),
+      })),
+    );
+    const appLinks = await page
+      .locator('.about-page a:not([href="/read/about.html"])')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => ({
+          text: node.textContent?.replace(/\s+/g, ' ').trim(),
+          href: node.getAttribute('href'),
+        })),
+      );
+    const routes: Record<string, string> = {
+      '#/period': '/read/index.html',
+      '#/rebuild': '/read/rebuild.html',
+      '#/loop': '/read/loop.html',
+      '#/execution': '/read/execution.html',
+    };
+    expect(links).toEqual(
+      appLinks.map((link) => ({ ...link, href: routes[link.href!] ?? link.href })),
+    );
+    for (const link of await article.locator('a[href^="https:"]').all()) {
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      await expect(link).toContainText('(new tab)');
+    }
+    for (const href of Object.values(routes)) {
+      await article.locator(`a[href="${href}"]`).click();
+      await expect(reader).toHaveURL(new RegExp(href + '$'));
+      await expect(reader.locator('h1')).toBeVisible();
+      await reader.goBack();
+    }
+    await expect(
+      reader.getByRole('link', { name: 'Open About in the application (requires JavaScript)' }),
+    ).toHaveAttribute('href', '/#/about');
+    await reader.goto('/read/index.html');
+    await expect(reader.locator('.site-header a[href="/read/about.html"]')).toHaveCount(0);
+    await reader
+      .locator('main')
+      .getByRole('link', { name: 'About Only Empowerment', exact: true })
+      .click();
+    await expect(reader).toHaveURL(/\/read\/about.html$/);
+    for (const width of [320, 390, 768, 1440]) {
+      await reader.setViewportSize({ width, height: 1000 });
+      expect(await reader.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
+      await expect(article.locator('h1')).toHaveCSS('font-family', /Source Serif/);
+      if (width === 320) {
+        expect(
+          await article.locator('h1').evaluate((heading) => {
+            const text = heading.firstChild!;
+            const start = text.textContent!.indexOf('Empowerment');
+            const range = document.createRange();
+            range.setStart(text, start);
+            range.setEnd(text, start + 'Empowerment'.length);
+            return range.getClientRects().length;
+          }),
+        ).toBe(1);
+      }
+      await expect(article.locator('p').first()).toHaveCSS('font-family', /Source Sans/);
+    }
+    const measure = await article.evaluate((node) => {
+      const probe = document.createElement('span');
+      probe.style.width = '1ch';
+      probe.style.display = 'block';
+      node.append(probe);
+      const result = node.getBoundingClientRect().width / probe.getBoundingClientRect().width;
+      probe.remove();
+      return result;
+    });
+    expect(measure).toBeGreaterThanOrEqual(65);
+    expect(measure).toBeLessThanOrEqual(75);
+    await reader.emulateMedia({ media: 'print' });
+    await expect(article).toBeVisible();
+    for (const heading of sections)
+      await expect(article.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+    expect(normalize(await article.locator(blocks).allTextContents())).toEqual(expected);
+  } finally {
+    await context.close();
+  }
+});
+
+test('About reading meets accessibility checks', async ({ page }) => {
+  await page.goto('/read/about.html');
+  expect(
+    (
+      await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .analyze()
+    ).violations,
+  ).toEqual([]);
+});

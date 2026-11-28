@@ -19,7 +19,8 @@
   }
 }
 @media screen and (max-width: 359px) {
-  body #main.empowerment-static h1 {
+  body #main.empowerment-static h1,
+  body #main .about-reading h1 {
     font-size: 2.25rem;
     overflow-wrap: anywhere;
     word-break: normal;

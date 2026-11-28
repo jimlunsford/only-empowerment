@@ -30,6 +30,7 @@ function verify(dir) {
     'THIRD_PARTY_NOTICES.txt',
     'build.json',
     'sitemap.xml',
+    'read/about.html',
     '404.html',
     '404.css',
   ])

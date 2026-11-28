@@ -3,6 +3,8 @@ import { join } from 'node:path';
 
 const origin = 'https://onlyempowerment.com';
 const descriptions = {
+  about:
+    'Learn why Only Empowerment offers free education, how its four frameworks connect, and how founder Jim Lunsford puts empowerment into practice.',
   index:
     'Read or print complete lessons from The PERIOD Code, How to Rebuild Yourself, The Discipline Loop and Pure Execution Mode by Jim Lunsford.',
   privacy:

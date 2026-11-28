@@ -50,6 +50,7 @@ for (const presentation of ['staging', 'production']) {
       );
       const readings = readdirSync(join(out, 'read')).filter((name) => name.endsWith('.html'));
       assert.deepEqual(readings.sort(), [
+        'about.html',
         'discipline.html',
         'empowerment.html',
         'execution.html',
@@ -77,6 +78,7 @@ for (const presentation of ['staging', 'production']) {
               ...readings.map((name) => `https://onlyempowerment.com/read/${name}`),
             ].sort(),
       );
+      assert.equal(locations.length, staging ? 0 : 15);
       assert.doesNotMatch(sitemap, /#|404|dev\.onlyempowerment/);
       const titles = new Set();
       const descriptions = new Set();
