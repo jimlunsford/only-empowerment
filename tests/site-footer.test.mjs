@@ -28,7 +28,8 @@ test('footer keeps exact founder links and separates app links from script-free 
   assert.match(html, /href="\/read\/privacy.html">Privacy &amp; source/);
   assert.match(html, /aria-label="Your practice"/);
   assert.match(html, /href="\/#\/period\/standard">Optional Standard Card/);
-  assert.match(html, /Optional Standard Card requires JavaScript/);
+  assert.match(html, /About and Optional Standard Card require JavaScript/);
+  assert.match(html, /href="\/#\/about">About<\/a>/);
   assert.doesNotMatch(
     html,
     /footer-meta|footer-software|footer-education|Application software:|Existing work|#\/tools|#\/saved|#\/approach/,

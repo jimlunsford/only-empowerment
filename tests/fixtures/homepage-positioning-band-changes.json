@@ -184,5 +184,59 @@
         "after": "></div"
       }
     ]
+  },
+  "scripts/site-footer.ts": {
+    "beforeSha256": "f4548e29b385f0603d08c2dc7735b4bc91bc8dc7552026682230483cd24aa7be",
+    "afterSha256": "a11ca5dd76fc8ce2f1c4f7cae34837d35413b986ad965f96db8d37b8a94e03ee",
+    "edits": [
+      {
+        "start": 2070,
+        "end": 2098,
+        "before": "",
+        "after": "link('/#/about', 'About') + "
+      },
+      {
+        "start": 2778,
+        "end": 2830,
+        "before": "Optional Standard Card requires JavaScript.",
+        "after": "About and Optional Standard Card require JavaScript."
+      }
+    ]
+  },
+  "src/main.tsx": {
+    "beforeSha256": "98cfea1abe0283c20a89d4533b4d5c0eb391d739e0dc9cde134853180ee85722",
+    "afterSha256": "85b7c69b4633f1c6f5b559abb874680b741763be59ad029386da3d0f5eaba70f",
+    "edits": [
+      {
+        "start": 123,
+        "end": 156,
+        "before": "",
+        "after": "import { About } from './About';\n"
+      },
+      {
+        "start": 2034,
+        "end": 2056,
+        "before": "",
+        "after": "import './about.css';\n"
+      },
+      {
+        "start": 12412,
+        "end": 12463,
+        "before": "",
+        "after": "  else if (path === '/about') content = <About />;\n"
+      },
+      {
+        "start": 17473,
+        "end": 17589,
+        "before": "",
+        "after": "          <a href=\"#/about\" aria-current={path === '/about' ? 'page' : undefined}>\n            About\n          </a>\n"
+      },
+      {
+        "start": 19754,
+        "end": 19830,
+        "before": "                  : path === '/' || path === '/privacy'",
+        "after": "                  : path === '/' || path === '/privacy' || path === '/about'"
+      }
+    ]
   }
 }

@@ -7,11 +7,13 @@ import changes from './fixtures/homepage-positioning-band-changes.json' with { t
 import { beforeHomepagePositioningSource } from './homepage-positioning-preservation.mjs';
 const base = 'a9d7e9d5549fac250ccba7d0653b5d92904f1065';
 
-test('homepage positioning accepts only pinned band edits and preserves all other source bytes', () => {
+test('homepage positioning and About integration accept only pinned edits and preserve other source bytes', () => {
   assert.deepEqual(Object.keys(changes).sort(), [
     'scripts/framework-links.ts',
+    'scripts/site-footer.ts',
     'src/Rebuild.tsx',
     'src/framework-home-content.ts',
+    'src/main.tsx',
     'src/period-homepage.css',
     'vite.config.ts',
   ]);

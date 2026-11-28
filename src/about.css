@@ -1,0 +1,108 @@
+.about-page {
+  max-width: var(--editorial-content);
+  margin: auto;
+  padding-block: var(--editorial-hero-space);
+  color: var(--editorial-forest);
+  font: 1.25rem/1.55 var(--font-body);
+  overflow-wrap: anywhere;
+}
+.about-page :is(h1, h2, blockquote) {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+.about-page h1 {
+  scroll-margin-block-start: 1rem;
+  font-size: var(--editorial-h1);
+  line-height: var(--editorial-title-leading);
+  letter-spacing: var(--editorial-title-tracking);
+}
+.about-page h2 {
+  font-size: var(--editorial-h2);
+  line-height: var(--editorial-heading-leading);
+}
+.about-intro,
+.about-section {
+  display: grid;
+  gap: var(--editorial-gap);
+  align-items: start;
+}
+.about-intro {
+  grid-template-columns: var(--editorial-hero-grid);
+  padding-bottom: var(--editorial-hero-space);
+}
+.about-section {
+  grid-template-columns: var(--editorial-grid);
+  border-top: 1px solid var(--editorial-line);
+  padding-block: var(--editorial-section-space);
+}
+.about-intro > *,
+.about-section > * {
+  min-width: 0;
+}
+.about-subtitle {
+  margin-top: 1.25rem;
+  max-width: 35ch;
+  font-size: var(--editorial-subtitle);
+  color: var(--editorial-muted);
+}
+.about-copy {
+  max-width: 70ch;
+}
+.about-copy blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--editorial-control-border);
+  font-size: var(--editorial-subtitle);
+}
+.about-page a:focus-visible {
+  outline: 3px solid var(--editorial-clay);
+  outline-offset: 4px;
+}
+@media screen {
+  /* Native hash entry may focus the title before any keyboard action. */
+  html[data-focus-modality='initial'] #app article.about-page h1[tabindex='-1']:focus {
+    outline: none;
+  }
+}
+@media (max-width: 768px) {
+  .about-intro,
+  .about-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-page {
+    font-size: 1.1875rem;
+  }
+}
+@media (forced-colors: active) {
+  .about-page a:focus-visible {
+    outline-color: Highlight;
+  }
+}
+@media print {
+  .about-page {
+    color: black;
+    font-size: 11pt;
+    padding: 0;
+  }
+  .about-intro,
+  .about-section {
+    display: block;
+    padding-block: 12pt;
+  }
+  .about-page h1 {
+    font-size: 28pt;
+  }
+  .about-page h2 {
+    font-size: 18pt;
+    margin-bottom: 8pt;
+  }
+  .about-page :is(h1, h2) {
+    break-after: avoid;
+  }
+  .about-subtitle {
+    margin-bottom: 12pt;
+  }
+  .about-copy {
+    max-width: none;
+  }
+}
