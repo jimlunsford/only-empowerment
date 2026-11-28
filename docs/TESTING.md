@@ -1,5 +1,55 @@
 # Testing standard
 
+## Current verification, November 28, 2026
+
+Test meaningful user behavior and trust boundaries across the four frameworks, About/privacy pages, and static readings. Current source is based on production commit `044a577f3c8188b610264f704f6ec21019093cd7`; dated phase records are not current acceptance results. Use synthetic content only.
+
+```sh
+npm ci
+npm run check
+npm run format:check
+npm test
+npm run build
+npx playwright install --with-deps chromium firefox webkit
+npm run test:e2e
+```
+
+`npm test` discovers `tests/*.test.mjs`. `npm run test:e2e` discovers the browser specs and runs all four projects unless explicitly filtered. The local preview serves the built `dist` on port 4173. Both Playwright configurations retain zero retries. `npm run verify` combines unit tests, build, and browser tests; formatting and `npm audit` are separate checks.
+
+## Active CI tiers
+
+| Trigger | Browser projects |
+| --- | --- |
+| Pull request or push to main | `chromium`, `mobile-chromium` |
+| Manual, weekly schedule, or `v*` tag | `chromium`, `mobile-chromium`, `firefox`, `webkit` |
+
+The `verify` job installs dependencies, checks formatting, audits dependencies, runs unit tests, and builds production with clean-source enforcement. It runs the focused `presentation.spec.ts` and `shell.spec.ts` checks in the selected tier, then preserves that production artifact before rebuilding staging presentation. Four subsequent browser shards download that staging artifact and run the ordinary suite locally. Shards have fail-fast disabled; jobs have 25-minute timeouts. Artifacts currently expire after seven days.
+
+The workflow retains an optional live-host `verify_staging` input, `playwright.staging.config.ts`, and staging expectations. They target retired `dev.onlyempowerment.com`: leave the input false and do not use that configuration for current acceptance. Ordinary local staging presentation tests remain required and do not contact that host. The deployed-only checks in `staging.spec.ts` are skipped in local runs. Retiring the obsolete host option is separate from this documentation update.
+
+## Coverage to preserve
+
+- Four-framework navigation, lazy loading and failure recovery, focus/history, and mobile layout.
+- Complete teaching parity across enhanced, no-JavaScript, static reading, and print surfaces.
+- Memory-only practice and Standard Card behavior, copy/fallback/clear, text escaping, and selective legacy-data deletion.
+- No analytics or authored-content transmission, restrictive CSP, local asset requests, and synthetic private-marker checks.
+- Build identity, both presentations, source manifests, branded 404 and safe inactive-release synchronization.
+- SEO/canonical/sitemap correctness, font subsets/fallback coverage, and mobile performance safeguards.
+
+The prior pruning commit `0fcccdce03febcbc5903adb9e3b87feba6045b50` removed historical suites and unused support files. Remaining batch/audit/work helpers and fixtures are still used by active tests. In particular, `tests/audit-a-deploy.test.mjs` protects the current release synchronizer, and `tests/ci-workflow-preservation.mjs` pins the active workflow. Preserve full Git history for baseline/provenance checks.
+
+The [Analytics policy](ANALYTICS-POLICY.md) is retained for future-change review. Current runtime tests enforce no analytics; policy wording alone does not permit network calls or weaker CSP. Any future integration needs explicit approval and private-marker request tests.
+
+## Documentation and acceptance checks
+
+For documentation changes, check relative Markdown targets and local anchors, current commands against package scripts, route/build claims against source, and preservation of dated evidence. The repository's `format:check` script covers code/configuration, not Markdown; review changed Markdown separately. Do not rewrite historical hashes or mistake retired-file references inside historical records for current instructions.
+
+Axe, mobile emulation, screenshots, and automated browsers do not establish full WCAG compliance or physical-device/screen-reader acceptance. Browser support targets remain Chrome/Edge 109+, Firefox 115+, and Safari 16.4+; tests use pinned Playwright browsers, not proof of every minimum version. Record actual executed checks and limitations. Production host checks require a separately scoped inspection; local preview does not establish TLS, Nginx headers/status codes, or deployed-byte identity.
+
+## Historical testing record
+
+Everything below is the earlier testing standard retained as evidence of its original checkpoints. Its references to six tools, removed suites, old hashes, four-project ordinary CI, and live staging are historical. The current instructions above supersede them; they do not report new test results.
+
 > Work 28 supersedes the six-tool public behavior described historically below. The public application retains the six PERIOD lessons and memory-only Standard Card. Legacy modules and Saved work are retired; browser-local records remain untouched except for explicit confirmed deletion. See [Work 28 retirement and test accounting](WORK-28-RETIREMENT.md).
 
 Test meaningful user behavior and trust boundaries. Coverage percentages are not a goal.

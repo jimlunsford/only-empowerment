@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.0 production launch and follow-up, 2026-11-28
+
+- Launched the four-framework site at `9ffca83d6f1629b4b56d6dfdf814bcafa242e239`, with complete static readings, source/checksum metadata, public crawling, and a branded HTTP 404.
+- Added editorial refinements, the About page, contact email, canonical metadata, a sitemap, and the static About reading edition. The production sitemap now contains 15 URLs.
+- Split CI into desktop/mobile Chromium PR and main gates, with full browser projects on manual, weekly, and tag runs; retired redundant historical test suites while keeping active coverage and its support files.
+- Deployed mobile startup improvements at `044a577f3c8188b610264f704f6ec21019093cd7`: lazy framework loading, local Latin font subsets with full-font fallbacks, reading CSS minification, and improved asset caching/compression. Owner-reported mobile PageSpeed: 97 at this checkpoint, not a fresh measurement for this entry.
+- Retired `dev.onlyempowerment.com`. Local staging presentation builds remain part of CI. Updated current documentation to reflect production; this documentation change does not itself deploy new bytes.
+
+Earlier entries below retain their original candidate status and evidence. They are historical records, not the current production state.
+
 ## Work 20 candidate: Empowerment
 
 - Implement the approved standalone Empowerment lesson with the founder's integrated accountability refinement.

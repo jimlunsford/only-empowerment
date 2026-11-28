@@ -1,51 +1,64 @@
 # Development
 
-Use Node 24 (`.nvmrc`) and npm. The repository is canonical. Start from the current remote branch, not an old workstation copy. Keep credentials and infrastructure records out of Git.
+## Current workflow, November 28, 2026
+
+Only Empowerment is the live four-framework static site described in [README](../README.md). Production is recorded at `044a577f3c8188b610264f704f6ec21019093cd7`. Start new work from verified remote main; the live commit and later documentation commits may differ. `dev.onlyempowerment.com` is retired.
+
+Use Node 24 (`.nvmrc`), npm, and the committed lockfile. Keep credentials, real private responses, and infrastructure records out of Git. Tests and review captures use synthetic inputs.
 
 ```sh
 npm ci
 npm run dev
 npm run check
+npm run format:check
 npm test
 npm run build
 npx playwright install --with-deps chromium firefox webkit
 npm run test:e2e
 ```
 
-`npm run dev` is for development. The restrictive production CSP can block HMR; use `npm run build` and `npm run preview` to review the shipped behavior. Do not weaken the production policy to enable developer hot reload.
+The restrictive CSP can block development HMR. Review shipped behavior with a build and `npm run preview`; do not weaken production CSP to enable HMR. Playwright serves the built output locally on port 4173. `npm run verify` runs unit tests, a build, and all configured browser projects; it does not include formatting or dependency audit.
 
-`npm run verify` runs unit checks, build, and browser tests. Browser tests use the production bundle on port 4173. Use synthetic inputs only. Never place actual private reflections in test fixtures, screenshots, traces, issues, or pull requests.
+## Presentation and production builds
 
-## Presentation builds
+`npm run build` defaults to the staging presentation, with noindex. `npm run build:production` selects production; `npm run build:staging` selects staging explicitly. Only `OE_PRESENTATION=production|staging` is accepted. Presentation is independent of optimization, package version, and `OE_RELEASE_BUILD`.
 
-`npm run build` defaults to staging presentation with noindex. Set `OE_PRESENTATION=production` for production-intended copy/indexing, or explicitly set `OE_PRESENTATION=staging`. Only those two values are accepted. This setting is independent of Vite's optimization mode and `OE_RELEASE_BUILD`; an optimized build is not automatically production presentation. On PowerShell, set `$env:OE_PRESENTATION` before the build. No `.env` framework or runtime configuration is used.
+Staging is a local test mode, not a live host requirement. PR/main CI selects desktop and mobile Chromium; manual, weekly, and tag runs include Firefox and WebKit. Both presentation modes are built, with focused production browser checks and four shards for the staging regression suite. See [testing](TESTING.md). Leave the retained `verify_staging` workflow input false.
 
-Run the generated-byte checks with `node --test tests/presentation.test.mjs tests/privacy.test.mjs`. Browser presentation assertions use the mode recorded in the served `build.json`; the normal CI runs them against both modes, and retains the full staging-presentation regression suite. No live deployment is part of those checks. Run `npm audit` for dependency review.
-
-## Contribution workflow
-
-Before creating or materially changing any user-facing page or component, read and comply with [the UI Design Standard](UI-DESIGN-STANDARD.md). Review the rendered result against it before acceptance.
-
-Create short feature branches, open a PR, explain product behavior and privacy implications, pass CI, and review the rendered interface. Main is accepted source. Do not add features outside the documented scope. There is no separate long-lived develop branch.
-
-For a deployable build, commit all source changes first and run:
+For deployable production bytes, commit source first, use a clean accepted checkout, and run:
 
 ```sh
-OE_RELEASE_BUILD=1 npm run build
+npm ci
+OE_RELEASE_BUILD=1 npm run build:production
 ```
 
-PowerShell equivalent: set `$env:OE_RELEASE_BUILD='1'`, then run `npm.cmd run build`. Never set credentials in `VITE_*` variables; those are client data. The app requires no runtime secrets.
+In PowerShell set `$env:OE_RELEASE_BUILD='1'` and `$env:OE_PRESENTATION='production'`, then run `npm.cmd run build`. Each build clears `dist`; preserve any accepted artifact before building another mode. See [production build and deployment](PRODUCTION-BUILD.md).
 
-## Structure
+An untagged accepted build truthfully records `tag: null`. `OE_RELEASE_TAG` and `npm run check:release` are for an independently authorized matching tag, not ordinary untagged development. Do not invent or move tags to make metadata appear newer. The app requires no runtime secrets; `VITE_*` values are public client data.
 
-- `src/`: six-tool components, routes, catalog, styles.
-- `scripts/`: source metadata and build checksums.
-- `tests/`: validation/privacy tests and cross-browser shell acceptance.
-- `docs/`: product contracts, architecture, scope, operating standards.
-- `.github/workflows/ci.yml`: minimal build and browser verification.
-- `public/`: local static assets. Vite generates robots policy from the presentation mode.
+## Structure and source boundaries
 
-Use exact dependency versions and review lockfile changes. One runtime dependency, Preact, currently exists. Do not add a component kit, analytics library, global store, or persistence abstraction without a real workflow need. An analytics library additionally requires explicit analytics implementation approval, Google Analytics as the selected provider, a fixed event allowlist with no user-authored values or arbitrary parameters, privacy and CSP review, synthetic private-marker network tests, and no advertising or personalization features. Follow the canonical [Analytics policy](ANALYTICS-POLICY.md); do not add a dependency or relax CSP for policy/copy changes alone. No HTML injection or user-controlled link rendering.
+| Area | Current responsibility |
+| --- | --- |
+| `src/` | Four frameworks, lazy route loading, shared navigation, About/privacy pages, memory-only practice and Standard Card, styles |
+| `scripts/` | Static readings/fallbacks, SEO/sitemap, source identity, manifests, release validation, source/font generation |
+| `docs/work53-source/` | Active Rebuild HTML/CSS source inputs, not disposable reports |
+| `public/` | Local fonts and licenses, favicon, branded 404, optional reading navigation |
+| `tests/` | Behavioral, privacy, accessibility, reading, provenance, deployment, SEO, and performance coverage with active support fixtures |
+| `.github/workflows/ci.yml` | One verification job followed by four browser shards, selected by event tier |
+| `ops/` | Current manifest synchronizer/Nginx template plus clearly historical pinned deployment helpers |
+
+The application is Preact + TypeScript + Vite, served as static files with no Node/PHP application server or database. Keep exact dependency versions and review lockfile changes. Historical helper and fixture names do not establish that they are unused. Preserve full Git history for tests that inspect baseline commits.
+
+## Contribution and privacy rules
+
+Use short branches and PR review. Explain resulting behavior, source fidelity, privacy, accessibility, and verification. Read the [UI Design Standard](UI-DESIGN-STANDARD.md) before changing a user-facing component. Main is accepted source; it does not trigger an automatic deployment.
+
+Current behavior has no analytics, tracking cookies, answer submission, AI service, or persisted drafts. No raw HTML injection or user-controlled network links. The [Analytics policy](ANALYTICS-POLICY.md) retains explicit approval, fixed event allowlist, privacy/CSP review, synthetic private-marker tests, and prohibited-feature boundaries for any future proposal; it does not activate analytics or authorize preemptive CSP allowances.
+
+## Historical implementation notes
+
+Everything below is retained as the original six-tool development record. Module names, candidate versions, staging instructions, and present-tense claims below are historical; the current sections above control new work. Do not run the retired host verification.
 
 ## Next Move reference
 

@@ -47,16 +47,18 @@ Only Empowerment does not subject that work to this software license.
 
 ## Exact proposed README replacement
 
+Documentation maintenance, November 28, 2026: the three link destinations in the retained excerpt below are resolved relative to this document. The license wording and adoption record are unchanged; the actual root README uses paths relative to the repository root.
+
 ```markdown
 ## License
 
 Copyright (C) 2026 Jim Lunsford.
 
-Original application code, build and test code, repository documentation, and the concise lesson adaptations included here are licensed under the **GNU Affero General Public License, version 3 or later (AGPL-3.0-or-later)**. See [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT).
+Original application code, build and test code, repository documentation, and the concise lesson adaptations included here are licensed under the **GNU Affero General Public License, version 3 or later (AGPL-3.0-or-later)**. See [LICENSE](../LICENSE) and [COPYRIGHT](../COPYRIGHT).
 
 Linked framework articles on JimLunsford.com remain under their existing terms. This software license does not grant a trademark license or imply endorsement by Jim Lunsford. User-created answers and exported records remain the user's work.
 
-Third-party components retain their own licenses and notices. See [third-party notices](THIRD_PARTY_NOTICES.md).
+Third-party components retain their own licenses and notices. See [third-party notices](../THIRD_PARTY_NOTICES.md).
 ```
 
 ## Proposed contributor paragraph

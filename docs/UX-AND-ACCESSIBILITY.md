@@ -4,6 +4,8 @@ Baseline: [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/). This is a target and rel
 
 ## Interaction
 
+Current scope, November 28, 2026: four-framework learning, illustrative practice, the optional memory-only PERIOD Standard Card, About/privacy, and complete static readings. Retired six-tool workflows and Saved Work are historical.
+
 Teach before asking when context improves the answer. Keep the lesson close to its question. Ask one meaningful decision at a time in real workflows. Optional reflection must be clearly optional. Avoid forced positivity, shame, identity labels, or interpreting non-completion as failure. Users can revise, defer, or leave. Progress describes steps, never personal quality.
 
 Challenge a behavior or assumption with a useful question. Do not challenge a person's worth. A real constraint is not automatically an excuse. Ownership is not control over other people. Support can be a deliberate action, not a failure of agency.
@@ -28,14 +30,16 @@ A single-column question with lesson and action controls nearby. No hover depend
 
 The [UI Design Standard](UI-DESIGN-STANDARD.md) governs visual language for all current and future user-facing work. Apply its information-value test and review requirement while preserving the accessibility foundations above.
 
-Typographic wordmark, warm off-white canvas, dark evergreen text/actions, muted green surfaces, restrained borders, generous spacing, and clear hierarchy. System fonts avoid third-party requests and font licensing/deployment complexity. Native form controls are polished without replacing their semantics. No motivational imagery or complex logo system.
+Typographic wordmark, warm off-white canvas, dark evergreen text/actions, muted green surfaces, restrained borders, generous spacing, and clear hierarchy. Self-hosted Source Serif 4 and Source Sans 3, local Latin subsets, full-font fallbacks, and system fallbacks avoid third-party font requests. Preserve font license notices and native-reading layout stability. Native form controls are polished without replacing their semantics. No motivational imagery or complex logo system.
 
-The homepage exposes situations before tool names and links directly to all six accepted tools. Build-time staging presentation adds the development-staging banner and identifies the environment as not a production release. Production-intended presentation omits that banner without claiming a launch or production readiness. Secondary framework and source attribution remains readable without taking over the task.
+The homepage introduces the four frameworks and offers clear entry into each. Keep About, Privacy & source, books, and complete reading access understandable. Production is live and has no staging banner. Local staging presentation retains test status; `dev.onlyempowerment.com` is retired. Source attribution remains readable without taking over the learning.
 
 ## Validation
 
-Run axe against all shell routes, the six accepted tool workflows, and removed/unknown-route recovery, desktop/mobile layouts, keyboard skip/nav/form/copy flow, associated errors, back/forward, no horizontal overflow, reduced motion, and long-answer print checks. Manual screen-reader testing with at least VoiceOver/Safari or NVDA/Firefox is required before a finished tool's production release. Browser automation alone is not that test.
+Run axe against all shell routes, framework lessons, illustrative practice, the Standard Card, and static readings, and removed/unknown-route recovery, desktop/mobile layouts, keyboard skip/nav/form/copy flow, associated errors, back/forward, no horizontal overflow, reduced motion, and long-answer print checks. Include manual screen-reader review with VoiceOver/Safari or NVDA/Firefox when accepting substantial interaction changes. Record actual evidence and remaining limits; this documentation update does not claim a new device or assistive-technology certification.
 
 ## Presentation boundary
 
-`OE_PRESENTATION` selects `staging` (the default) or `production` at build time. Both modes offer the same six tools, navigation, privacy controls, and source attribution. No runtime request or backend configuration is involved. The retired interaction preview had no distinct job once Next Move was accepted; `#/preview` now uses the normal not-found page. All catalog tools have dedicated routes, so the unfinished-tool outline fallback is removed. Unknown tool IDs also use normal not-found behavior.
+`OE_PRESENTATION` selects `staging` (the local default) or `production` at build time. Both modes retain the same learning, privacy, and source behavior. Native teaching fallback and `/read/*.html` editions must remain readable and printable without JavaScript. The optional local reading-navigation script does not replace native links or make teaching script-dependent.
+
+Keep retired tool fragments unavailable with useful educational navigation, and unknown routes recoverable. Verify keyboard-initiated heading focus, Back/Forward, modified link activation, and native fragment reloads alongside asynchronous framework loading. Do not turn retired preview/Saved Work routes into current entry points. See [testing](TESTING.md) for actual CI tiers and [UI Design Standard](UI-DESIGN-STANDARD.md) for visual rules.
