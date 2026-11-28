@@ -1,3 +1,4 @@
+import { readingSeo } from './seo.ts';
 import { withReadingNavigation } from './site-menu.ts';
 import { readingTransition } from './lesson-transition.ts';
 import { staticFooter } from './site-footer.ts';
@@ -28,7 +29,7 @@ export function disciplineReading(staging = true, metadata?: FooterBuild) {
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="${staging ? 'noindex, nofollow' : 'index, follow'}"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<link rel="stylesheet" href="/read/discipline.css"><title>Discipline, complete reading | Only Empowerment</title></head>
+<link rel="stylesheet" href="/read/discipline.css">${readingSeo('discipline')}<title>Discipline, complete reading | Only Empowerment</title></head>
 <body class="period-shell"><a class="skip-link" href="#main">Skip to content</a>
 <main id="main" class="site-main discipline-static" tabindex="-1" aria-label="Complete Discipline reading">
 <nav id="top" class="no-print" aria-label="Discipline reading links">${link('/', 'Only Empowerment overview')}${link('/read/integrity.html', 'Read Integrity')}${link('#comparison', lesson.readingLink)}</nav>

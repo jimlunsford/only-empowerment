@@ -1,0 +1,230 @@
+{
+  "index.html": {
+    "beforeSha256": "e642d4d418db21613c0036a1206cd77e123622c4077c9dc58f58a831ca9ac3f6",
+    "afterSha256": "56c8248dc32c87b624b7e714a8dff732fc66630452e675eeaba49cc05a8f7128",
+    "edits": [
+      {
+        "start": 355,
+        "end": 416,
+        "before": "",
+        "after": "\" />\n<link rel=\"canonical\" href=\"https://onlyempowerment.com/"
+      }
+    ]
+  },
+  "scripts/discipline-reading.ts": {
+    "beforeSha256": "c42d781dc334febcf7b736cdeaa957ce48dfacd04d699479b2361101cd32b6e8",
+    "afterSha256": "dfb5deb184a0dffd7536634b44a15414c71932610d666ebf4c0dcacec6e65528",
+    "edits": [
+      {
+        "start": 0,
+        "end": 39,
+        "before": "",
+        "after": "import { readingSeo } from './seo.ts';\n"
+      },
+      {
+        "start": 1682,
+        "end": 1709,
+        "before": "",
+        "after": "${readingSeo('discipline')}"
+      }
+    ]
+  },
+  "scripts/empowerment-reading.ts": {
+    "beforeSha256": "8a669b3411cf0058b88fec7db1bf5ff63f3d82a644cefafa0582d4342adcb69b",
+    "afterSha256": "ebf1b0b8b595c14effe04191c6efcd3ab337d8bafcc5f7626a15495290f05810",
+    "edits": [
+      {
+        "start": 0,
+        "end": 39,
+        "before": "",
+        "after": "import { readingSeo } from './seo.ts';\n"
+      },
+      {
+        "start": 2117,
+        "end": 2145,
+        "before": "",
+        "after": "${readingSeo('empowerment')}"
+      }
+    ]
+  },
+  "scripts/execution-reading.ts": {
+    "beforeSha256": "cad9ffe329c9241d0161dadb59798a8759e1d063c5050cc1e5a2c2839a82cfbf",
+    "afterSha256": "8910bfde6f48aac7a66358771678d602b17647b4f97a02faa16bc0746d60ff55",
+    "edits": [
+      {
+        "start": 0,
+        "end": 39,
+        "before": "",
+        "after": "import { readingSeo } from './seo.ts';\n"
+      },
+      {
+        "start": 1529,
+        "end": 1555,
+        "before": "",
+        "after": "${readingSeo('execution')}"
+      }
+    ]
+  },
+  "scripts/integrity-reading.ts": {
+    "beforeSha256": "7192e9a5dba63bb0a071b022293d530e0a0c5573acf9a75fa6545ad5a13843b9",
+    "afterSha256": "953e51bc6ee2ed1117cd5b9d15cbda548fb98ad749be69da75cbcca66b9b4f85",
+    "edits": [
+      {
+        "start": 0,
+        "end": 39,
+        "before": "",
+        "after": "import { readingSeo } from './seo.ts';\n"
+      },
+      {
+        "start": 1649,
+        "end": 1675,
+        "before": "",
+        "after": "${readingSeo('integrity')}"
+      }
+    ]
+  },
+  "scripts/loop-reading.ts": {
+    "beforeSha256": "f4633a19d72e6ac51c64a9b9fea2a55390fc14872dd05811eea06a45141b35fa",
+    "afterSha256": "bcae916324b205e2e5ba2783492511f29c597aec19a8343db666497ffc868566",
+    "edits": [
+      {
+        "start": 0,
+        "end": 39,
+        "before": "",
+        "after": "import { readingSeo } from './seo.ts';\n"
+      },
+      {
+        "start": 2068,
+        "end": 2118,
+        "before": "",
+        "after": "${readingSeo(practice ? 'loop-practice' : 'loop')}"
+      }
+    ]
+  },
+  "scripts/privacy-reading.ts": {
+    "beforeSha256": "cc0e3659a9a6f8798a525e0f488295fd60eea503646cb5338c1915e9b3249203",
+    "afterSha256": "a420c7e389ac4b08a44317add431707c40dfab210e106a74e49bd0a9e0bd1dc4",
+    "edits": [
+      {
+        "start": 0,
+        "end": 39,
+        "before": "",
+        "after": "import { readingSeo } from './seo.ts';\n"
+      },
+      {
+        "start": 1252,
+        "end": 1276,
+        "before": "",
+        "after": "${readingSeo('privacy')}"
+      }
+    ]
+  },
+  "scripts/resilience-reading.ts": {
+    "beforeSha256": "f4d36e880d4e3f76f3fae0f9ec1082d58ac7297d44a2e054d57e138690c4c8ac",
+    "afterSha256": "b9b52ff103b90b7690bd229e7b2f164159add34207d35d871ee62c51a9102210",
+    "edits": [
+      {
+        "start": 0,
+        "end": 39,
+        "before": "",
+        "after": "import { readingSeo } from './seo.ts';\n"
+      },
+      {
+        "start": 1717,
+        "end": 1744,
+        "before": "",
+        "after": "${readingSeo('resilience')}"
+      }
+    ]
+  },
+  "scripts/standalone-reading.ts": {
+    "beforeSha256": "3e9b19b2a94fb627c8e3f9aa25f3f62b8588cd4a2685260f81ce5f0eddccc3de",
+    "afterSha256": "9fc3353a79c9f20bb30bc35327018d06326d507e5f12371325862b1e3a980937",
+    "edits": [
+      {
+        "start": 0,
+        "end": 57,
+        "before": "",
+        "after": "import { readingSeo, type ReadingPage } from './seo.ts';\n"
+      },
+      {
+        "start": 579,
+        "end": 600,
+        "before": "",
+        "after": ",\n  page: ReadingPage"
+      },
+      {
+        "start": 1705,
+        "end": 1729,
+        "before": "",
+        "after": "),\n      readingSeo(page"
+      },
+      {
+        "start": 4237,
+        "end": 4254,
+        "before": "",
+        "after": "ownership',\n    '"
+      },
+      {
+        "start": 4892,
+        "end": 4907,
+        "before": "",
+        "after": "purpose',\n    '"
+      },
+      {
+        "start": 5361,
+        "end": 5377,
+        "before": "",
+        "after": "standard',\n    '"
+      },
+      {
+        "start": 5722,
+        "end": 5737,
+        "before": "",
+        "after": "',\n    'rebuild"
+      },
+      {
+        "start": 7740,
+        "end": 7753,
+        "before": "",
+        "after": "'index',\n    "
+      }
+    ]
+  },
+  "vite.config.ts": {
+    "beforeSha256": "1187b7cbf84c330262c8d18f013d2fe298522a6a6038171bfedac69c52605d74",
+    "afterSha256": "0ce4542892bd8199a97d6b5061ce63a67bbb69ddfa504bbcbb31c80030f687b1",
+    "edits": [
+      {
+        "start": 0,
+        "end": 49,
+        "before": "",
+        "after": "import { writeSitemap } from './scripts/seo.ts';\n"
+      },
+      {
+        "start": 9306,
+        "end": 9479,
+        "before": "",
+        "after": "writeBundle(options) {\n        if (!options.dir) throw new Error('Sitemap generation requires a build output directory.');\n        writeSitemap(options.dir);\n      },\n      "
+      },
+      {
+        "start": 12005,
+        "end": 12017,
+        "before": "",
+        "after": "\n           "
+      },
+      {
+        "start": 12050,
+        "end": 12062,
+        "before": "",
+        "after": "\n           "
+      },
+      {
+        "start": 12089,
+        "end": 12139,
+        "before": "",
+        "after": "\\nSitemap: https://onlyempowerment.com/sitemap.xml"
+      }
+    ]
+  }
+}

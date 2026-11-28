@@ -1,3 +1,4 @@
+import { writeSitemap } from './scripts/seo.ts';
 import { assertPublicModules } from './scripts/public-boundary.ts';
 import { staticFooter } from './scripts/site-footer.ts';
 import { privacyReading } from './scripts/privacy-reading.ts';
@@ -221,6 +222,10 @@ export default defineConfig({
           );
         });
       },
+      writeBundle(options) {
+        if (!options.dir) throw new Error('Sitemap generation requires a build output directory.');
+        writeSitemap(options.dir);
+      },
       generateBundle(_options, bundle) {
         for (const [fileName, source] of [
           ['read/execution.html', executionReading(metadata, staging)],
@@ -283,7 +288,9 @@ export default defineConfig({
         this.emitFile({
           type: 'asset',
           fileName: 'robots.txt',
-          source: staging ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n',
+          source: staging
+            ? 'User-agent: *\nDisallow: /\n'
+            : 'User-agent: *\nAllow: /\nSitemap: https://onlyempowerment.com/sitemap.xml\n',
         });
         this.emitFile({
           type: 'asset',

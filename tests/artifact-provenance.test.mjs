@@ -29,6 +29,7 @@ function verify(dir) {
     'COPYRIGHT.txt',
     'THIRD_PARTY_NOTICES.txt',
     'build.json',
+    'sitemap.xml',
     '404.html',
     '404.css',
   ])
