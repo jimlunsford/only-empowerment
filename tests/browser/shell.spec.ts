@@ -86,7 +86,11 @@ test('keyboard skip, route focus and not-found recovery', async ({ page }) => {
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   }
 });
-test('Privacy & source and metadata identify the same build', async ({ page, request }) => {
+test('Privacy & source and metadata identify the same build', async ({
+  page,
+  request,
+  browser,
+}) => {
   await page.goto('/');
   const metadata = await (await request.get('/build.json')).json();
   expect(metadata.commit).toMatch(/^[0-9a-f]{40}$/);
@@ -99,6 +103,30 @@ test('Privacy & source and metadata identify the same build', async ({ page, req
     await expect(
       page.locator('.source-information').getByRole('link', { name: 'Corresponding source' }),
     ).toHaveAttribute('href', metadata.source);
+  const contact = page.getByRole('link', { name: 'jim@phoenix233.com', exact: true });
+  await expect(contact).toHaveAttribute('href', 'mailto:jim@phoenix233.com');
+  const contactText = 'Questions about privacy or this site can be sent to jim@phoenix233.com.';
+  await expect(contact.locator('..')).toHaveText(contactText);
+  await expect(
+    page
+      .locator('.site-header, .site-footer')
+      .getByRole('link', { name: 'jim@phoenix233.com', exact: true }),
+  ).toHaveCount(0);
+  const readingContext = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const reading = await readingContext.newPage();
+    await reading.goto(new URL('/read/privacy.html', page.url()).href);
+    const readingContact = reading.getByRole('link', { name: 'jim@phoenix233.com', exact: true });
+    await expect(readingContact).toHaveAttribute('href', 'mailto:jim@phoenix233.com');
+    await expect(readingContact.locator('..')).toHaveText(contactText);
+    await expect(
+      reading
+        .locator('.site-header, .site-footer')
+        .getByRole('link', { name: 'jim@phoenix233.com', exact: true }),
+    ).toHaveCount(0);
+  } finally {
+    await readingContext.close();
+  }
 });
 
 test('320px layout and long answers reflow without horizontal scrolling', async ({ page }) => {

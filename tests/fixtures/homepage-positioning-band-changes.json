@@ -205,7 +205,7 @@
   },
   "src/main.tsx": {
     "beforeSha256": "98cfea1abe0283c20a89d4533b4d5c0eb391d739e0dc9cde134853180ee85722",
-    "afterSha256": "85b7c69b4633f1c6f5b559abb874680b741763be59ad029386da3d0f5eaba70f",
+    "afterSha256": "31c74449ea0baabceff331a23942e7d33f5112974134e3a36206d972206f6315",
     "edits": [
       {
         "start": 123,
@@ -220,23 +220,41 @@
         "after": "import './about.css';\n"
       },
       {
-        "start": 12412,
-        "end": 12463,
+        "start": 5459,
+        "end": 5621,
+        "before": "",
+        "after": "        <p>\n          Questions about privacy or this site can be sent to{' '}\n          <a href=\"mailto:jim@phoenix233.com\">jim@phoenix233.com</a>.\n        </p>\n"
+      },
+      {
+        "start": 12574,
+        "end": 12625,
         "before": "",
         "after": "  else if (path === '/about') content = <About />;\n"
       },
       {
-        "start": 17473,
-        "end": 17589,
+        "start": 17635,
+        "end": 17751,
         "before": "",
         "after": "          <a href=\"#/about\" aria-current={path === '/about' ? 'page' : undefined}>\n            About\n          </a>\n"
       },
       {
-        "start": 19754,
-        "end": 19830,
+        "start": 19916,
+        "end": 19992,
         "before": "                  : path === '/' || path === '/privacy'",
         "after": "                  : path === '/' || path === '/privacy' || path === '/about'"
       }
     ]
+  },
+  "scripts/privacy-reading.ts": {
+    "beforeSha256": "958ace81543bf9f90e1e7e7a1733354b63716d2a4c998f0751afd4b837fae4ad",
+    "edits": [
+      {
+        "start": 3444,
+        "end": 3563,
+        "before": "",
+        "after": "<p>Questions about privacy or this site can be sent to <a href=\"mailto:jim@phoenix233.com\">jim@phoenix233.com</a>.</p>\n"
+      }
+    ],
+    "afterSha256": "cc0e3659a9a6f8798a525e0f488295fd60eea503646cb5338c1915e9b3249203"
   }
 }

@@ -205,6 +205,10 @@ export function About() {
             </a>{' '}
             project.
           </p>
+          <p>
+            Questions or feedback about Only Empowerment can be sent to{' '}
+            <a href="mailto:jim@phoenix233.com">jim@phoenix233.com</a>.
+          </p>
         </div>
       </section>
     </article>

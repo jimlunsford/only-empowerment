@@ -36,6 +36,17 @@ test('About renders the source sections and quotes with safe links and footer-on
   await expect(about).toContainText('Purchasing them is entirely optional.');
   await expect(about).toContainText('not professional medical or mental health treatment.');
   await expect(about).toContainText('can be found at JimLunsford.com (new tab).');
+  const founder = about.getByRole('region', { name: 'About the Founder', exact: true });
+  const contact = founder.getByRole('link', { name: 'jim@phoenix233.com', exact: true });
+  await expect(contact).toHaveAttribute('href', 'mailto:jim@phoenix233.com');
+  await expect(contact.locator('..')).toHaveText(
+    'Questions or feedback about Only Empowerment can be sent to jim@phoenix233.com.',
+  );
+  await expect(
+    page
+      .locator('.site-header, .site-footer')
+      .getByRole('link', { name: 'jim@phoenix233.com', exact: true }),
+  ).toHaveCount(0);
   await expect(about.locator('input, textarea, select, button, form')).toHaveCount(0);
   await expect(page.locator('.site-header a[href="#/about"]')).toHaveCount(0);
   const footerLink = page
@@ -64,6 +75,9 @@ test('About renders the source sections and quotes with safe links and footer-on
     await expect(page).toHaveURL(new RegExp(`#/${destination}$`));
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByRole('heading', { level: 1 })).not.toHaveText('That page is not here.');
+    await expect(page.getByRole('link', { name: 'jim@phoenix233.com', exact: true })).toHaveCount(
+      0,
+    );
     await page.goBack();
     await expect(about).toBeVisible();
   }
