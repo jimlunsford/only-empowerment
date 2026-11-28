@@ -139,7 +139,7 @@
   },
   "scripts/standalone-reading.ts": {
     "beforeSha256": "3e9b19b2a94fb627c8e3f9aa25f3f62b8588cd4a2685260f81ce5f0eddccc3de",
-    "afterSha256": "9fc3353a79c9f20bb30bc35327018d06326d507e5f12371325862b1e3a980937",
+    "afterSha256": "c07c7dac3f286431d4c51742f01230e7496f58195acad78a210ec119eb1a8416",
     "edits": [
       {
         "start": 0,
@@ -148,82 +148,118 @@
         "after": "import { readingSeo, type ReadingPage } from './seo.ts';\n"
       },
       {
-        "start": 579,
-        "end": 600,
+        "start": 548,
+        "end": 555,
+        "before": "",
+        "after": "export "
+      },
+      {
+        "start": 586,
+        "end": 607,
         "before": "",
         "after": ",\n  page: ReadingPage"
       },
       {
-        "start": 1705,
-        "end": 1729,
+        "start": 1712,
+        "end": 1736,
         "before": "",
         "after": "),\n      readingSeo(page"
       },
       {
-        "start": 4237,
-        "end": 4254,
+        "start": 4244,
+        "end": 4261,
         "before": "",
         "after": "ownership',\n    '"
       },
       {
-        "start": 4892,
-        "end": 4907,
+        "start": 4899,
+        "end": 4914,
         "before": "",
         "after": "purpose',\n    '"
       },
       {
-        "start": 5361,
-        "end": 5377,
+        "start": 5368,
+        "end": 5384,
         "before": "",
         "after": "standard',\n    '"
       },
       {
-        "start": 5722,
-        "end": 5737,
+        "start": 5729,
+        "end": 5744,
         "before": "",
         "after": "',\n    'rebuild"
       },
       {
-        "start": 7740,
-        "end": 7753,
+        "start": 7670,
+        "end": 7786,
         "before": "",
-        "after": "'index',\n    "
+        "after": "p><a href=\"/read/about.html\">About Only Empowerment</a> \u00b7 <a href=\"/read/privacy.html\">Privacy &amp; source</a></p><"
+      },
+      {
+        "start": 7856,
+        "end": 7869,
+        "before": "",
+        "after": "',\n    'index"
       }
     ]
   },
   "vite.config.ts": {
     "beforeSha256": "1187b7cbf84c330262c8d18f013d2fe298522a6a6038171bfedac69c52605d74",
-    "afterSha256": "0ce4542892bd8199a97d6b5061ce63a67bbb69ddfa504bbcbb31c80030f687b1",
+    "afterSha256": "f178eea2e729567cb9e81e980a9e523a7e7f35ad18dec7a5129284653562fb9b",
     "edits": [
       {
         "start": 0,
-        "end": 49,
+        "end": 108,
         "before": "",
-        "after": "import { writeSitemap } from './scripts/seo.ts';\n"
+        "after": "import { aboutReading } from './scripts/about-reading.ts';\nimport { writeSitemap } from './scripts/seo.ts';\n"
       },
       {
-        "start": 9306,
-        "end": 9479,
+        "start": 6435,
+        "end": 6508,
+        "before": "",
+        "after": "about.html', () => aboutReading(metadata, staging)],\n            ['/read/"
+      },
+      {
+        "start": 9438,
+        "end": 9611,
         "before": "",
         "after": "writeBundle(options) {\n        if (!options.dir) throw new Error('Sitemap generation requires a build output directory.');\n        writeSitemap(options.dir);\n      },\n      "
       },
       {
-        "start": 12005,
-        "end": 12017,
+        "start": 9992,
+        "end": 10056,
+        "before": "",
+        "after": ")],\n          ['read/about.html', aboutReading(metadata, staging"
+      },
+      {
+        "start": 12201,
+        "end": 12213,
         "before": "",
         "after": "\n           "
       },
       {
-        "start": 12050,
-        "end": 12062,
+        "start": 12246,
+        "end": 12258,
         "before": "",
         "after": "\n           "
       },
       {
-        "start": 12089,
-        "end": 12139,
+        "start": 12285,
+        "end": 12335,
         "before": "",
         "after": "\\nSitemap: https://onlyempowerment.com/sitemap.xml"
+      }
+    ]
+  },
+  "src/reading.css": {
+    "beforeSha256": "47b005dcac3dd7e224d0d96fd7f37d7eef189d542b22086bd51a9e71b90ea38c",
+    "afterSha256": "6dfdf7883b3cc98e984ae5c1a7e0ce4eba5f9a89913d9e89ff953b6fcab7fc8d",
+    "edits": [
+      {
+        "start": 640,
+        "end": 672,
+        "before": "",
+        "after": ",\n  body #main .about-reading h1"
       }
     ]
   }

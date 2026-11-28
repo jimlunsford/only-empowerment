@@ -11,6 +11,11 @@ export function About() {
           <p class="about-subtitle">Empowering people to build a life they don't want to escape.</p>
         </header>
         <div class="about-copy">
+          <p class="about-reading-link">
+            <a href="/read/about.html" target="_blank" rel="noopener noreferrer">
+              Open the complete reading edition (new tab)
+            </a>
+          </p>
           <p>Only Empowerment exists for one reason: to empower people.</p>
           <p>
             The name is intentional. Founded by author Jim Lunsford, Only Empowerment was created to
