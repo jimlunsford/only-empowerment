@@ -42,11 +42,64 @@ for (const presentation of ['staging', 'production']) {
       assert.ok(
         html.includes(`name="robots" content="${staging ? 'noindex, nofollow' : 'index, follow'}"`),
       );
-      assert.equal(robots, staging ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n');
+      assert.equal(
+        robots,
+        staging
+          ? 'User-agent: *\nDisallow: /\n'
+          : 'User-agent: *\nAllow: /\nSitemap: https://onlyempowerment.com/sitemap.xml\n',
+      );
       const readings = readdirSync(join(out, 'read')).filter((name) => name.endsWith('.html'));
-      assert.ok(readings.includes('index.html') && readings.length > 1);
+      assert.deepEqual(readings.sort(), [
+        'discipline.html',
+        'empowerment.html',
+        'execution.html',
+        'index.html',
+        'integrity.html',
+        'loop-practice.html',
+        'loop.html',
+        'ownership.html',
+        'privacy.html',
+        'purpose.html',
+        'rebuild.html',
+        'resilience.html',
+        'standard.html',
+      ]);
+      const sitemap = readFileSync(join(out, 'sitemap.xml'), 'utf8');
+      const locations = [...sitemap.matchAll(/<url><loc>([^<]+)<\/loc><\/url>/g)].map(
+        (match) => match[1],
+      );
+      assert.deepEqual(
+        locations.sort(),
+        staging
+          ? []
+          : [
+              'https://onlyempowerment.com/',
+              ...readings.map((name) => `https://onlyempowerment.com/read/${name}`),
+            ].sort(),
+      );
+      assert.doesNotMatch(sitemap, /#|404|dev\.onlyempowerment/);
+      const titles = new Set();
+      const descriptions = new Set();
       for (const name of ['index.html', ...readings.map((name) => `read/${name}`)]) {
         const document = readFileSync(join(out, name), 'utf8');
+        const head = document.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)[1];
+        const titleTags = [...head.matchAll(/<title>([^<]+)<\/title>/g)];
+        const descriptionTags = [
+          ...head.matchAll(/<meta name="description" content="([^"<>]+)"[^>]*>/g),
+        ];
+        const canonicalTags = [...head.matchAll(/<link rel="canonical" href="([^"<>]+)"[^>]*>/g)];
+        assert.equal(titleTags.length, 1, name);
+        assert.equal(descriptionTags.length, 1, name);
+        assert.equal(canonicalTags.length, 1, name);
+        assert.ok(titleTags[0][1].includes('Only Empowerment'), name);
+        assert.ok(descriptionTags[0][1].length > 40, name);
+        assert.equal(
+          canonicalTags[0][1],
+          'https://onlyempowerment.com/' + (name === 'index.html' ? '' : name),
+          name,
+        );
+        titles.add(titleTags[0][1]);
+        descriptions.add(descriptionTags[0][1]);
         const robotsTags = document.match(/<meta\b[^>]*name="robots"[^>]*>/gi) || [];
         if (staging) {
           assert.equal(robotsTags.length, 1, name);
@@ -55,6 +108,8 @@ for (const presentation of ['staging', 'production']) {
           for (const tag of robotsTags) assert.doesNotMatch(tag, /noindex|nofollow/i, name);
         }
       }
+      assert.equal(titles.size, readings.length + 1);
+      assert.equal(descriptions.size, readings.length + 1);
       const fallback = html.match(
         /<div id="educational-fallback"[^>]*>([\s\S]*?)<\/main><footer/,
       )[1];

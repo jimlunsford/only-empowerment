@@ -29,7 +29,9 @@ test('presentation mode keeps six lessons available without a review banner, pre
     staging ? 'noindex, nofollow' : 'index, follow',
   );
   expect(await (await request.get('/robots.txt')).text()).toBe(
-    staging ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n',
+    staging
+      ? 'User-agent: *\nDisallow: /\n'
+      : 'User-agent: *\nAllow: /\nSitemap: https://onlyempowerment.com/sitemap.xml\n',
   );
   await page.getByRole('link', { name: 'Privacy & source', exact: true }).first().click();
   await expect(page.locator('h1')).toHaveText('Your answers are not ours to collect.');

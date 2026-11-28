@@ -1,3 +1,4 @@
+import { readingSeo, type ReadingPage } from './seo.ts';
 import { withDesktopNavigation } from './site-menu.ts';
 import { periodFallback } from './period-fallback.ts';
 import { purposeFallback } from './purpose-fallback.ts';
@@ -9,6 +10,7 @@ import type { FooterBuild } from '../src/site-footer-content.ts';
 // No personal data, application scripts or runtime HTML injection.
 const shell = (
   title: string,
+  page: ReadingPage,
   body: string,
   style: string,
   build?: FooterBuild,
@@ -29,6 +31,7 @@ const shell = (
               `<link rel="preload" href="/fonts/${font}" as="font" type="font/woff2" crossorigin>`,
           )
         : []),
+      readingSeo(page),
       '<link rel="stylesheet" href="',
       style,
       '"><title>',
@@ -85,6 +88,7 @@ export function ownershipReading(build?: FooterBuild, staging = true) {
     .replaceAll('href="#why-period"', 'href="/#why-period"');
   return shell(
     'Ownership, complete text-only lesson and practice',
+    'ownership',
     '<div class="period-learning period-reading">' +
       standaloneLesson(reading) +
       '<p><a href="https://www.amazon.com/dp/B0HMM8MNQD" target="_blank" rel="noopener noreferrer">Paperback &amp; Kindle on Amazon (new tab)</a></p></div>',
@@ -101,6 +105,7 @@ export function purposeReading(build?: FooterBuild, staging = true) {
     .replaceAll('href="#reading-ownership"', 'href="/read/ownership.html"');
   return shell(
     'Purpose, complete text-only lesson and evening comparison',
+    'purpose',
     '<div class="period-learning period-reading">' + standaloneLesson(reading) + '</div>',
     '/read/resilience.css',
     build,
@@ -115,6 +120,7 @@ export function standardOnPaper(build?: FooterBuild, staging = true) {
   const end = markerAt(full, '<section class="no-print">');
   return shell(
     'Use the standard on paper',
+    'standard',
     '<div class="period-learning period-reading"><h1>Use the standard on paper</h1>' +
       full.slice(start, end) +
       '</div>',
@@ -128,6 +134,7 @@ export function standardOnPaper(build?: FooterBuild, staging = true) {
 export function rebuildReading(build?: FooterBuild, staging = true) {
   return shell(
     'How to Rebuild Yourself, complete text-only reading',
+    'rebuild',
     '<h1 class="standalone-reading-heading">How to Rebuild Yourself: Complete reading</h1>' +
       rebuildFallback()
         .replaceAll('href="#/loop?section=', 'href="/read/loop.html#')
@@ -160,6 +167,7 @@ export function readingIndex(build?: FooterBuild, staging = true) {
   ].join('');
   return shell(
     'Complete text-only readings',
+    'index',
     body,
     '/read/resilience.css',
     build,
