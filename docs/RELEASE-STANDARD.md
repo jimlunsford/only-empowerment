@@ -1,49 +1,43 @@
 # Release and deployment standard
 
-## Source lifecycle
+## Current production lifecycle, November 28, 2026
 
-Feature branch → PR + CI + product review → accepted main → deliberate immutable version tag → tagged artifacts → staging and human acceptance → authorized durable prerelease → separately authorized production. The tag must precede any authoritative build that records it in build.json. See [RC procedure](RC-PROCEDURE.md).
+Feature branch, reviewed PR and selected CI tier, accepted main, independently verified production artifact, explicitly authorized activation, and deployed verification. Main is accepted source, not an automatic deploy. Production is at `044a577f3c8188b610264f704f6ec21019093cd7`, version `1.0.0`; later documentation commits do not relabel that installed build.
 
-Main represents accepted source, not an automatic production deploy. Phase 1 foundation was accepted through `foundation/phase-1`; operational closure uses `ops/phase-1-staging-closure`. Staging may temporarily review a clearly identified PR head; record that exception and never call it accepted main. No production release or apex cutover is authorized by Phase 1.
+`dev.onlyempowerment.com` is retired. Local review and CI still build the staging presentation. The retained manual live-staging workflow option must remain false. Historical candidate exceptions below do not authorize recreating the host, rerunning old deployment scripts, or making infrastructure changes.
 
-## Presentation build boundary (Gate A2)
+## Presentation and provenance
 
-`OE_PRESENTATION` accepts exactly `staging` or `production`. Unset defaults to staging; invalid values fail the build. This is independent of `OE_RELEASE_BUILD`, which continues to enforce a clean checkout, and of the application version. The mode is recorded in `build.json`.
-
-| Mode | UI and privacy | Generated indexing policy |
+| Mode | Purpose | Indexing |
 | --- | --- | --- |
-| `staging` (default) | Visible staging/non-production banner and staging log wording; all six tools available | HTML `noindex, nofollow`; robots `Disallow: /` |
-| `production` | Six-tool product copy, no staging banner, environment-neutral log-retention wording | HTML `index, follow`; robots `Allow: /` |
+| `production` | Live four-framework site with complete static readings and no staging banner | Homepage/readings allow indexing; robots includes the sitemap; branded 404 stays noindex |
+| `staging` (default) | Local preview and CI regression presentation | Noindex/nofollow, robots Disallow, no indexable sitemap entries |
 
-Vite emits both policies from one build-time decision, without manual tracked-file edits or runtime configuration. The checked-in HTML remains noindex by default. A production-intended build makes indexing possible; it does not authorize launch, deployment, or a change to host-level indexing headers. Staging must use staging output and retain its host protections. Different presentation modes produce different bytes from the same source; do not relabel or interchange them. Builds empty the output directory so switching modes cannot retain the previous presentation bundle. Gate A3a defines separate preserved artifacts for these two presentations; see the RC procedure.
+`OE_PRESENTATION` accepts only these two values. It does not select a server or deploy anything. Both modes preserve the same memory-only, no-tracking behavior. Each build clears `dist`, so preserve verified production bytes before building staging. Never substitute one mode's files or checksums for the other.
 
-The existing live staging application predates A1 and A2. It remains unchanged during this work. Later candidate preparation needs a separately authorized staging deployment and acceptance of the application changes. Historical checkpoints below retain their original provenance.
+Use Node 24, `npm ci`, a clean accepted checkout, and `OE_RELEASE_BUILD=1 npm run build:production`. `build.json` records version, full commit, exact tag if present, dirty status, presentation, and public source URL. `SHA256SUMS` covers all other artifact files. Compare installed files with the independently accepted artifact, not merely a manifest downloaded from the same host.
 
-## Versions and evidence
+Current CI uses desktop/mobile Chromium for PR/main and all four projects for manual, scheduled, and tag runs. One verification job preserves production output before rebuilding staging; four browser shards use that staging artifact locally. Preserve accepted application/evidence artifacts before their seven-day retention expires. See [testing](TESTING.md).
 
-Use SemVer for application versions. Proposed RC version: `1.0.0-rc.1`; required immutable tag: `v1.0.0-rc.1`. No tag is created by source preparation. Production tags must match package version, be intentional, and not be moved after publication. Record user-visible changes in CHANGELOG.md; GitHub release notes explain acceptance evidence, limits, and upgrade implications.
+## Versions, tags, and release records
 
-`build.json` includes version, full commit, exact tag if one exists, dirty flag, and public commit URL. Footer shows a subtle version/source link. Dirty local builds say local changes and are rejected by `OE_RELEASE_BUILD=1`.
+The live checkpoint is an accepted untagged production build; `tag: null` is truthful. Existing immutable tags are `v1.0.0-rc.1` and `v1.0.0-rc.2`; there is no `v1.0.0` tag at this checkpoint. Do not fabricate a tag or rewrite metadata to reconcile older RC instructions.
 
-Build from a clean checkout using pinned Node and `npm ci`; run verification. Package `dist/`, including build.json and SHA256SUMS. Record artifact SHA-256 alongside release notes. Compare deploy files with the independently obtained CI/release artifact, not only a manifest served by the same host. Commit labels and public source aid inspection but cannot prove an uncompromised deployment.
+Future intentional tags require their own authorization, matching package/lockfile version, and exact clean Git identity. A tag must exist before an artifact that claims it is built. `npm run check:release` and `OE_RELEASE_TAG` enforce that stronger tagged contract. Do not move published tags or replace accepted artifact bytes. The [RC procedure](RC-PROCEDURE.md) preserves the original RC history and clarifies its current applicability.
 
-## Staging operation
+Record user-visible changes in the changelog. Release records should identify source, presentation, package version, tag or explicit absence, CI run/attempt, artifact and archive digests, verification limits, activation receipt, and rollback source. Documentation-only changes do not require redeploying identical application behavior solely to change its source label.
 
-Preferred host: `dev.onlyempowerment.com`. Separate root and Nginx server block; no PHP pool/database because the runtime is static. A public staging build with noindex is acceptable; noindex is not access control. Use synthetic examples and clear staging/non-production status. Do not place administrative endpoints, Git metadata, source/config backups, or secrets under the web root.
+## Production operation and boundaries
 
-Serve only built assets. Use an immutable release directory named by source commit and an atomic `current` symlink. Keep the previous release for rollback. Build assets outside the public directory as an unprivileged user. Nginx reads files and cannot alter source. A reviewed deployment can be manual initially; do not add SSH secrets or privileged automated CI deployment solely for appearance.
+Use [PRODUCTION-BUILD.md](PRODUCTION-BUILD.md) and `ops/sync-release.py` to prepare an inactive release from its complete verified manifest. The synchronizer does not activate or reload the site. Retain the previous release, verify backup health and rollback, then activate only with explicit authorization. Never overlay unverified files on the served tree.
 
-## VPS operations
+Follow current VPS access, Nginx, ACME/Certbot, and backup standards. Preserve unrelated domains, DNS/mail, privileges, firewall, SSH, and backup systems. Validate Nginx before any authorized reload. Verify HTTPS, redirects, public routing/readings, canonical/sitemap/robots behavior, branded HTTP 404, security headers, asset delivery, and exact deployed identity. CI holds no production deployment credentials and performs no automatic activation.
 
-Verify `vps1.phoenix233.com` through Remote Desktop Commander. Inspect current state and stop on unexpected site/config ownership or existing content. Use existing Nginx/ACME/Certbot conventions and the established VPS-wide backup. Preserve UFW, SSH, Fail2ban, application isolation, all existing domains and mail DNS.
+The live site has no analytics or authored-content transmission. The retained [Analytics policy](ANALYTICS-POLICY.md) governs a separately approved future proposal, not this release. A production build does not activate analytics or authorize CSP changes. Human accessibility/device review and deployment evidence must be reported honestly; automated checks are not a substitute for unperformed review.
 
-Before changing Nginx, establish a usable rollback and verify existing backup health. Run the established backup helper when authorized; do not create another repository, timer, or rclone sync. Validate Nginx before reload. Verify HTTPS hostname, redirects, actual app navigation, CSP/security headers, source metadata, assets, denied sensitive paths, and unchanged production behavior. Verify deployed files and configuration are included in the next existing VPS-wide snapshot.
+## Historical release records
 
-## Production gate
-
-Google Analytics activation is separate production-site work requiring explicit approval and the [Analytics policy](ANALYTICS-POLICY.md) review gates. A production presentation build does not activate analytics. Current staging retains its restrictive CSP and sends no analytics; do not add future endpoints to its policy preemptively.
-
-Owner authorizes the specific release and cutover. Resolve license; complete tool acceptance, accessibility, privacy/data-flow, hosting-log review, vulnerability review, release manifest and backup/rollback verification. Production should receive the tested artifact bytes, not an unrecorded rebuild. Update robots/indexing deliberately at production launch. Prefer rollback to a known artifact when verification fails; preserve diagnostic evidence without private user text.
+Everything below is retained from the earlier release standard, beginning with its dated CI-cost review and foundation/phase checkpoints. Repository settings, accepted hashes, staging instructions, and status statements describe their original observations, not current live infrastructure or a fresh protection-settings audit. Do not rerun historical deployment exceptions.
 
 ## CI economics
 

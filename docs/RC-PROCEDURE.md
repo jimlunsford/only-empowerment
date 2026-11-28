@@ -1,5 +1,17 @@
 # v1 release-candidate source, tag and artifact contract
 
+## Current applicability, November 28, 2026
+
+Production is live at `044a577f3c8188b610264f704f6ec21019093cd7`, package version `1.0.0`, as an accepted untagged production build. `dev.onlyempowerment.com` is retired. The RC gates below describe the earlier six-tool release-candidate process, not the operating sequence for the live four-framework site.
+
+Use [RELEASE-STANDARD.md](RELEASE-STANDARD.md), [PRODUCTION-BUILD.md](PRODUCTION-BUILD.md), and [TESTING.md](TESTING.md) for current work. Local staging presentation and CI artifacts remain active; the old live-host verification input must stay false. No deployment or tag creation follows from changing these docs.
+
+Existing tags `v1.0.0-rc.1` and `v1.0.0-rc.2` remain immutable. No `v1.0.0` tag exists at this checkpoint. Untagged metadata must remain `tag: null`; do not apply the historical tagged-release requirement retroactively by relabeling a deployed artifact. A future explicitly authorized tag must match the package version and actual commit before building tagged bytes; `npm run check:release` and `OE_RELEASE_TAG` remain the validators.
+
+## Historical RC procedure, retained as recorded
+
+All remaining sections preserve the original A3a/A3b plan and candidate evidence. Their old versions, source hashes, pending gates, four-project CI assumptions, and references to live staging are historical. They do not claim current host availability, authorize cutover, or supersede the current operating references above.
+
 ## A3a scope and identity
 
 Proposed version: `1.0.0-rc.1`. Required tag: `v1.0.0-rc.1`. This is a release candidate, not final 1.0.0. Six-tool scope is frozen; A1 browser compatibility and A2 presentation separation are accepted. Human/device acceptance and production hosting/cutover remain pending. A3a prepares source and a draft PR only: no merge, tag, release, deployment or human acceptance.

@@ -1,12 +1,42 @@
 # Privacy architecture
 
-> Work 28 supersedes the six-tool public behavior described historically below. The public application retains the six PERIOD lessons and memory-only Standard Card. Legacy modules and Saved work are retired; browser-local records remain untouched except for explicit confirmed deletion. See [Work 28 retirement and test accounting](WORK-28-RETIREMENT.md).
+## Current four-framework contract, November 28, 2026
 
-## Current presentation and privacy contract
+Production at `044a577f3c8188b610264f704f6ec21019093cd7` has no accounts, tracking, analytics, cookies, AI service, answer-submission endpoint, or server-side answer storage. The public privacy copy is shared by enhanced and static reading pages. Fonts and runtime assets are hosted locally. `dev.onlyempowerment.com` is retired.
 
-All six accepted tools keep unsaved answers in memory across internal navigation. Only explicit confirmation saves an artifact to this browser profile. Reload/close can discard unsaved work; browser recovery, extensions, clipboard, PDFs, screenshots, and device backups remain outside app deletion. There is no account, answer-submission endpoint, AI API, server recovery, or cross-device sync. The current staging runtime and both presentation builds have no analytics, tracker, or remote font/script. Future production analytics are governed by the [Analytics policy](ANALYTICS-POLICY.md); private tool content is categorically excluded.
+The optional PERIOD Standard Card keeps its draft in application memory during ordinary in-site navigation in the same tab. Reload/close discards it. The Discipline Loop example and Pure Execution Mode workshop use fixed illustrative choices, not personal answer fields; resetting, leaving the relevant experience, or reloading discards those choices. Other optional learning interactions remain in the page. No current draft or practice result is saved to localStorage, sessionStorage, IndexedDB, or a service worker.
 
-`OE_PRESENTATION=staging` (also the default) includes the staging status and the previously observed staging log-rotation wording. `OE_PRESENTATION=production` omits those environment-specific claims and explains that operational request-log retention depends on host, provider, and backup policies. No production retention period is asserted. Both current builds retain the same restrictive CSP and local data flow. Privacy copy distinguishes future production Google Analytics from its absence in the current build. `build.json` records the presentation mode; HTML and robots policy are generated from the same setting. The interaction preview is removed; its historical behavior below is not a current route or data store.
+| Data or action | Current boundary |
+| --- | --- |
+| Standard Card draft and interactive choices | Tab/page memory only, with the lifetimes described above |
+| Routes | Public navigation identifiers, never authored answers or private choices |
+| Static assets | Ordinary same-origin downloads and browser HTTP caching; no answer payloads |
+| Copy, print, PDF | Explicit user actions; downstream clipboard/OS/printer/file copies are outside app deletion |
+| External links and contact email | User-initiated navigation or mail action; no answer content added automatically |
+| Operational request logs | Connection metadata such as IP and paths; host/provider/backup retention is separate |
+| Residual records from retired tools | Untouched on startup/navigation; only a separate confirmed deletion can remove old keys |
+
+## Legacy storage deletion
+
+The retired six-tool application and Saved Work are not public features. Current code does not open, read, list, migrate, export, or automatically delete their records. After confirmation, the privacy control enumerates keys and removes only the `oe:` namespace on the current origin without reading record values. It preserves unrelated storage and reports failures. It is separate from clearing the current Standard Card draft.
+
+Records remain tied to their original scheme, host, port, and browser profile. Retiring the dev host does not transfer or erase records in visitors' browsers. There is no server recovery or cross-origin/cross-device sync. Preserve `src/legacy-data-removal.ts`, the public-module boundary guard, and their tests.
+
+## Network, hosting, and limits
+
+Current builds retain local-only runtime assets and restrictive CSP, including `connect-src 'none'` and `form-action 'none'`. The browser still downloads application files, including lazy route chunks. Hosting requests expose ordinary connection information, but answers are not included by design. HTTP security headers and deployment verification remain important; source publication alone does not prove a trustworthy host.
+
+No production log-retention duration is promised. The old staging log observations below do not establish current production, provider, or backup retention. App deletion cannot erase host logs, clipboard copies, PDFs, screenshots, browser recovery, or device backups. Memory-only operation is not encrypted storage or a secure-erasure guarantee; shared profiles, extensions, compromised devices, XSS, and compromised dependencies/hosting remain risks.
+
+## Analytics policy and presentation modes
+
+The retained [Analytics policy](ANALYTICS-POLICY.md) records a selected provider and strict conditions for any separately approved future integration. It does not describe an active service. Current public copy correctly says no analytics or tracking. Any change requires explicit approval, a fixed content-free event allowlist, privacy/CSP review, synthetic private-marker tests, and preservation of prohibited-data/features boundaries.
+
+`OE_PRESENTATION=production` is used for the live site; `staging` remains the default local regression mode. Both preserve the same no-tracking and memory-only behavior. Staging-only banners/log wording are test-presentation content, not evidence of a running dev host. The historical live-staging workflow must remain disabled.
+
+## Historical architecture and deployment observations
+
+Everything below records the earlier implementation, including former storage schemas and the dated staging inspection. These historical present-tense descriptions do not apply to today's public site. Original evidence and hashes are retained; the current contract above supersedes operational assumptions below.
 
 ## Phase 1 baseline (historical)
 

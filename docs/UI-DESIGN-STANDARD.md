@@ -2,6 +2,8 @@
 
 ## Purpose
 
+Current scope, November 28, 2026: the live homepage, four frameworks, About/privacy pages, and static reading editions. The dated Work 05 amendment at the end remains historical.
+
 Only Empowerment favors clear hierarchy and useful information over decorative interface furniture. This is the governing visual-language standard for current and future user-facing work.
 
 ## Core rule
@@ -16,21 +18,25 @@ Do not introduce eyebrow, kicker, or overline labels; decorative all-caps catego
 
 ## Allowed when meaningful
 
-Keep workflow progress, actual ordered steps, form labels and instructions, validation, environment status, privacy/security warnings, artifact statuses, metadata users need, and accessibility-only semantics. Small text and numbers are not inherently decoration. Saved Work needs artifact type and status; a multi-step workflow needs its real progress. The staging banner communicates deployment state. On the approved PERIOD internal-review routes, consolidate redundant review notices into one compact, truthful line. Retain necessary environment status and keep source/build details in the footer. Framework title and author attribution identify the source; they are not decorative category labels. These exceptions do not permit ornamental overlines or remove meaningful status from legacy routes.
+Keep meaningful workshop progress, ordered steps, form labels/instructions, validation, privacy/security messages, and accessibility-only semantics. Small text and numbers are not inherently decoration. The PERIOD Standard Card needs clear draft and copy/clear controls; a workshop needs honest navigation and choice feedback. Keep source/build identity available through Privacy & source. Framework title and author attribution identify the teaching source.
+
+Production has no staging banner. The local staging presentation still identifies its test status; that does not indicate a live dev host. Retired Saved Work and six-tool routes are not current design examples.
 
 ## Hierarchy rule
 
 Prefer page titles, section headings, body copy, spacing, grouping, and restrained borders before adding another label layer. After removing decoration, rebalance spacing, padding, alignment, and mobile wrapping. Remove dead wrappers, props, and CSS rather than leaving empty slots.
 
-Preserve the warm paper canvas, evergreen actions, readable responsive layouts, and print behavior. Product Vision v0.14 approves the Work 04 Editorial Companion typography and palette for the bounded PERIOD experience: self-hosted Source Serif 4 and Source Sans 3 with their Open Font License notices, system fallbacks, and the documented warm paper (#F7F3EB), evergreen (#173C34), sage (#E5EBE2), clay (#98422E), and supporting accessible tokens. Keep these changes scoped to the approved PERIOD states and necessary shared shell; legacy tools retain their established system typography and presentation. This replaces the system-font-only restriction only within that approved scope.
+Preserve the shared editorial layout across the homepage and four frameworks: warm paper canvas, evergreen actions, readable responsive typography, and print behavior. The site uses self-hosted Source Serif 4 and Source Sans 3, with licensed Latin subsets, full-font fallbacks, and system fallbacks. Keep the Open Font License notices. Static readings may use fallback/font-loading choices required for reliable native fragment positioning; do not normalize them without checking that behavior.
+
+Retain the established paper (#F7F3EB), evergreen (#173C34), sage (#E5EBE2), clay (#98422E), and accessible supporting tokens. Earlier restrictions that limited editorial styling to PERIOD while preserving six legacy tools do not describe the current four-framework layout.
 
 A separately approved design may use semantic, text-based teaching diagrams and new compositions where they explain a source-grounded relationship. Provide equivalent reading order and a full text explanation at every viewport. Decorative badges, stock imagery, ornamental shadows, and an unrelated component-library replacement remain outside scope. A visual approval is not approval of new public teaching copy.
 
 ## Card rule
 
-Peer cards should not be numbered merely to decorate them. The six legacy tools are peers, not a prescribed sequence. The PERIOD values are an intentional teaching sequence. Meaningful 01–06 positions and connecting rules are permitted for that sequence; they must not imply completed learning, mastery, or compulsory progression. Do not apply sequence numbers to unrelated legacy tools.
+Peer cards should not be numbered merely to decorate them. The four framework choices are peers, not a prescribed sequence. The PERIOD values are an intentional teaching sequence. Meaningful 01–06 positions and connecting rules are permitted for that sequence; they must not imply completed learning, mastery, or compulsory progression. Do not apply sequence numbers to unrelated framework entry links.
 
-A fully clickable card should not contain an additional “Try X” control unless it performs a genuinely different action. Situation, tool title, concise description, output name, and the established link/focus affordance are sufficient.
+A fully clickable card should not contain an additional “Try X” control unless it performs a genuinely different action. Use the framework title, a useful description, and the established link/focus affordance without redundant controls.
 
 ## New-page checklist
 
