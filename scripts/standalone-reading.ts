@@ -1,3 +1,4 @@
+import fontSubsets from './font-subsets.json' with { type: 'json' };
 import { readingSeo, type ReadingPage } from './seo.ts';
 import { withDesktopNavigation } from './site-menu.ts';
 import { periodFallback } from './period-fallback.ts';
@@ -26,7 +27,10 @@ export const shell = (
       // Discover the reading fonts before CSS parsing and native fragment restoration.
       // The reader's optional faces still keep a stable fallback on a slow connection.
       ...(framework === 'rebuild'
-        ? ['SourceSerif4-Regular.otf.woff2', 'SourceSans3-Regular.otf.woff2'].map(
+        ? [
+            fontSubsets['SourceSerif4-Regular.otf.woff2'],
+            fontSubsets['SourceSans3-Regular.otf.woff2'],
+          ].map(
             (font) =>
               `<link rel="preload" href="/fonts/${font}" as="font" type="font/woff2" crossorigin>`,
           )

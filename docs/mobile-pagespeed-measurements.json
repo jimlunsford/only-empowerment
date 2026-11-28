@@ -1,0 +1,139 @@
+{
+  "date": "2026-11-28",
+  "baselineCommit": "09403c97d31b64ce6bd5ad45e171b9478fc8c910",
+  "candidateBranch": "perf/mobile-pagespeed",
+  "candidateRuntimeSourceSha256": "ee47dffbd9f12ec48074c92b23544a748c08f76439be2f3712647f7cf57e9bf3",
+  "method": {
+    "tool": "Lighthouse 13.6.0",
+    "formFactor": "mobile",
+    "throttlingMethod": "devtools",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+    "server": "Local HTTP, identical gzip level 5 and no-cache headers",
+    "freshBrowserProfilePerRun": true,
+    "runsPerBuild": 3,
+    "sequence": "Alternating baseline and candidate; no concurrent browser tests",
+    "limitation": "Lab comparison of pre-commit production builds, not live PageSpeed Insights or CrUX. Strict clean-source builds verified separately."
+  },
+  "runs": [
+    {
+      "mode": "before",
+      "run": 1,
+      "performanceScore": 96,
+      "first-contentful-paint": 2204.662,
+      "speed-index": 2439,
+      "largest-contentful-paint": 2329.748,
+      "total-blocking-time": 34.33799999999974,
+      "cumulative-layout-shift": 0.006463208067243771,
+      "total-byte-weight": 793223,
+      "unusedJavaScriptSavingsBytes": 30049,
+      "rawReportSha256": "8664d9988cf3c558a33c1b8089efd862302f7520cd2ad2bb5b92363e8bfad35b"
+    },
+    {
+      "mode": "after",
+      "run": 1,
+      "performanceScore": 98,
+      "first-contentful-paint": 1944.824,
+      "speed-index": 2049,
+      "largest-contentful-paint": 1944.824,
+      "total-blocking-time": 4.263999996185248,
+      "cumulative-layout-shift": 0.011214186095954686,
+      "total-byte-weight": 244490,
+      "unusedJavaScriptSavingsBytes": 0,
+      "rawReportSha256": "5bfe399a5213f36ac8187a6364d871a5224c8a63fbc22f77626fe713651986bb"
+    },
+    {
+      "mode": "before",
+      "run": 2,
+      "performanceScore": 98,
+      "first-contentful-paint": 1961.234,
+      "speed-index": 2217,
+      "largest-contentful-paint": 1961.234,
+      "total-blocking-time": 46.89999999618567,
+      "cumulative-layout-shift": 0.006463208067243771,
+      "total-byte-weight": 793223,
+      "unusedJavaScriptSavingsBytes": 30049,
+      "rawReportSha256": "e022e3daa359a1cf2b82e94909b55d2cc8b60d07cbe1fe7d9fb839078ad7caa6"
+    },
+    {
+      "mode": "after",
+      "run": 2,
+      "performanceScore": 99,
+      "first-contentful-paint": 1767.904,
+      "speed-index": 1874,
+      "largest-contentful-paint": 1767.904,
+      "total-blocking-time": 6.7029999999999745,
+      "cumulative-layout-shift": 0.0063661390672968485,
+      "total-byte-weight": 244490,
+      "unusedJavaScriptSavingsBytes": 0,
+      "rawReportSha256": "b817674888c642ce7ecf9153c4b64c8345d27dc96569957f85101a25b835183f"
+    },
+    {
+      "mode": "before",
+      "run": 3,
+      "performanceScore": 98,
+      "first-contentful-paint": 1955.495,
+      "speed-index": 2202,
+      "largest-contentful-paint": 1955.495,
+      "total-blocking-time": 32.3149999999996,
+      "cumulative-layout-shift": 0.006463208067243771,
+      "total-byte-weight": 793223,
+      "unusedJavaScriptSavingsBytes": 30049,
+      "rawReportSha256": "0545694251e85d67e6bd0702f8b969d52a0588bd2ea86ea975270c1c4b1615ee"
+    },
+    {
+      "mode": "after",
+      "run": 3,
+      "performanceScore": 99,
+      "first-contentful-paint": 1785.654,
+      "speed-index": 1891,
+      "largest-contentful-paint": 1785.654,
+      "total-blocking-time": 1.2629999961850444,
+      "cumulative-layout-shift": 0.006641979891152122,
+      "total-byte-weight": 244490,
+      "unusedJavaScriptSavingsBytes": 0,
+      "rawReportSha256": "9da27430d266e48c955f3b27350f9b1107b8ca9385982860e53a09657611fb02"
+    }
+  ],
+  "medians": {
+    "before": {
+      "performanceScore": 98,
+      "first-contentful-paint": 1961.234,
+      "speed-index": 2217,
+      "largest-contentful-paint": 1961.234,
+      "total-blocking-time": 34.33799999999974,
+      "cumulative-layout-shift": 0.006463208067243771,
+      "total-byte-weight": 793223,
+      "unusedJavaScriptSavingsBytes": 30049
+    },
+    "after": {
+      "performanceScore": 99,
+      "first-contentful-paint": 1785.654,
+      "speed-index": 1891,
+      "largest-contentful-paint": 1785.654,
+      "total-blocking-time": 4.263999996185248,
+      "cumulative-layout-shift": 0.006641979891152122,
+      "total-byte-weight": 244490,
+      "unusedJavaScriptSavingsBytes": 0
+    }
+  },
+  "assets": {
+    "before": {
+      "initialJavaScriptBytes": 478572,
+      "initialJavaScriptGzip5Bytes": 132788,
+      "readingStylesheetBytes": 656245
+    },
+    "after": {
+      "initialJavaScriptBytes": 87433,
+      "initialJavaScriptGzip5Bytes": 30556,
+      "readingStylesheetBytes": 532166
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { transform as transformCss } from 'lightningcss';
 import { aboutReading } from './scripts/about-reading.ts';
 import { writeSitemap } from './scripts/seo.ts';
 import { assertPublicModules } from './scripts/public-boundary.ts';
@@ -307,8 +308,46 @@ export default defineConfig({
         });
       },
     },
+    {
+      name: 'minify-reading-styles',
+      enforce: 'post',
+      generateBundle: {
+        order: 'post',
+        handler(_options, bundle) {
+          for (const asset of Object.values(bundle)) {
+            if (asset.type !== 'asset' || !/^read\/.*\.css$/.test(asset.fileName)) continue;
+            asset.source = transformCss({
+              filename: asset.fileName,
+              code: Buffer.from(asset.source),
+              minify: true,
+              targets: {
+                chrome: 109 << 16,
+                edge: 109 << 16,
+                firefox: 115 << 16,
+                safari: (16 << 16) | (4 << 8),
+              },
+            }).code;
+          }
+        },
+      },
+    },
   ],
   build: {
+    // Chromium with scripts disabled aborts modulepreload requests. Let the
+    // entry's native imports load its runtime only when enhancement is enabled.
+    modulePreload: {
+      // Native ESM works across all supported browsers. A fetch-based preload
+      // polyfill would violate connect-src 'none' on older WebKit.
+      polyfill: false,
+      resolveDependencies: (_filename, dependencies, context) =>
+        context.hostType === 'html' ? [] : dependencies,
+    },
+    // Keep every chunk compatible with the production /assets/ allowlist.
+    rolldownOptions: {
+      output: {
+        chunkFileNames: (chunk) => `assets/${chunk.name.replace(/[^A-Za-z0-9_-]/g, '-')}-[hash].js`,
+      },
+    },
     emptyOutDir: true,
     target: ['chrome109', 'edge109', 'firefox115', 'safari16.4'],
     sourcemap: false,

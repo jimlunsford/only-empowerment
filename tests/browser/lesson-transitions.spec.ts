@@ -8,7 +8,7 @@ const name = (value: string) => value[0].toUpperCase() + value.slice(1);
 for (const [index, value] of lessonOrder.entries()) {
   test(`${value}: one intact teaching bridge, forward and previous links`, async ({ page }) => {
     await page.goto('/#/period/values/' + value);
-    const bridge = page.locator('.value-lesson .lesson-transition');
+    const bridge = page.locator('#app .value-lesson .lesson-transition');
     await expect(bridge).toHaveCount(1);
     await expect(bridge.locator('h2')).toHaveText(lessonBridges[value].heading);
     for (const text of lessonBridges[value].paragraphs)
@@ -70,7 +70,7 @@ for (const width of [1440, 390, 320]) {
     for (const value of lessonOrder) {
       await page.goto('/#/period/values/' + value);
       await page.evaluate(() => document.fonts.ready);
-      const bridge = page.locator('.value-lesson .lesson-transition');
+      const bridge = page.locator('#app .value-lesson .lesson-transition');
       const next = bridge.locator('.transition-next');
       await next.scrollIntoViewIfNeeded();
       const secondary = bridge.locator('.transition-previous');
@@ -207,7 +207,7 @@ test('transition reading and screen-only actions retain print and accessibility 
   test.setTimeout(120000);
   for (const value of lessonOrder) {
     await page.goto('/#/period/values/' + value);
-    const bridge = page.locator('.value-lesson .lesson-transition');
+    const bridge = page.locator('#app .value-lesson .lesson-transition');
     expect(
       (
         await new AxeBuilder({ page })

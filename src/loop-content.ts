@@ -443,5 +443,4 @@ export const loopTransfer = {
   reflection:
     'Identify the pressure, the standard and the action that would create real evidence. Trace what repeating that action could mean for self-trust, identity and the next difficult practice. Then consider what changes if an unexpected caregiving responsibility takes that time, or if a practice is simply missed. What would an honest adjustment or return look like?',
 } as const;
-export const loopHomeCopy =
-  'Wanting change can start the work. Repeated action gives you a reason to trust yourself. Learn how pressure becomes a choice, action becomes evidence, and correction keeps one miss from becoming the next pattern.';
+export { loopHomeCopy } from './framework-summaries.ts';
