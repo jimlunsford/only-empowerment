@@ -117,6 +117,10 @@ function Privacy() {
             No website can prove privacy simply by publishing its source.
           </p>
         </section>
+        <p>
+          Questions about privacy or this site can be sent to{' '}
+          <a href="mailto:jim@phoenix233.com">jim@phoenix233.com</a>.
+        </p>
         <section>
           <h2>If you used an earlier version of this site</h2>
           <p>
