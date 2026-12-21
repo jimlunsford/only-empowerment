@@ -12,9 +12,11 @@ export function SiteNotices({ build, source }: { build: FooterBuild; source: Edu
   return (
     <div class="footer-provenance footer-notices">
       <p class="founder-copyright">
-        Copyright © 2026 <a href={founderLinks.author}>Jim Lunsford</a>. Software and educational
-        adaptations: AGPL-3.0-or-later. Published books: all rights reserved. A{' '}
-        <a href={founderLinks.company}>Phoenix 2:33 LLC</a> Project.
+        Copyright © 2025 <a href={founderLinks.author}>Jim Lunsford</a>. Software and educational
+        adaptations: AGPL-3.0-or-later. Published books: all rights reserved.
+      </p>
+      <p class="founder-credit">
+        A <a href={founderLinks.company}>Phoenix 2:33 LLC</a> Project.
       </p>
       <div class="footer-print-urls">
         <p>

@@ -1,5 +1,11 @@
 # Changelog
 
+## Footer credit line, 2026-12-21
+
+- The footer's copyright line now carries the site's registration year, 2025: `Copyright © 2025 Jim Lunsford. Software and educational adaptations: AGPL-3.0-or-later. Published books: all rights reserved.`
+- `A Phoenix 2:33 LLC Project.` moved to its own paragraph (`.founder-credit`), so it starts on its own line at every width and never wraps after "A". Links and the footer's classes are unchanged; the new paragraph takes the copyright line's styles.
+- The README and `COPYRIGHT` keep 2026: that is the software's year, not the site's. Package version stays `1.0.0`; the installed commit changes.
+
 ## Copyright notice, 2026-12-21
 
 - The footer's copyright line now carries the year: `Copyright © 2026 Jim Lunsford. Software and educational adaptations: AGPL-3.0-or-later. Published books: all rights reserved. A Phoenix 2:33 LLC Project.` Markup and links are unchanged.
@@ -83,7 +89,6 @@ Earlier entries below retain their original candidate status and evidence. They 
 - Extend Saved Work, global record limit, scoped deletion and cross-tab stale-write protection to four artifact types without migrations or dependency additions.
 - Add Reset model, browser, privacy, security, accessibility and regression checks. Staging review and owner approval remain gates.
 
-
 ## 0.1.0-dev.4 (Phase 4 candidate)
 
 - Build a Standard: user-owned line, reason, keeping/violating behaviors, structure, deliberate adaptation, non-negotiation and correction.
@@ -102,7 +107,6 @@ Earlier entries below retain their original candidate status and evidence. They 
 - Add optional editable/excludable in-memory handoff into Next Move with protection for existing work and full receiving validation.
 - Keep production untouched and the feature PR draft pending product review. No new dependencies.
 
-
 ## 0.1.0-dev.2 (Phase 2 candidate)
 
 - Implement Next Move with concise lessons, readiness/blocker pauses, editable review and a Planned Execution Card.
@@ -110,7 +114,6 @@ Earlier entries below retain their original candidate status and evidence. They 
 - Add explicit device-only artifact saving, schema validation, saved-card editing/deletion, all-version local deletion and cross-tab synchronization.
 - Add behavioral, privacy, security, storage and four-browser accessibility regression coverage.
 - Keep the other five tools unavailable. Staging product review is required before merge; production remains untouched.
-
 
 ## Unreleased, 0.1.0-dev.1
 

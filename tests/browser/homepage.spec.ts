@@ -46,8 +46,9 @@ test('approved copy, always-visible comparison, privacy and exact attribution', 
     c.bookUrl,
   );
   await expect(page.locator('.founder-copyright')).toHaveText(
-    'Copyright © 2026 Jim Lunsford. Software and educational adaptations: AGPL-3.0-or-later. Published books: all rights reserved. A Phoenix 2:33 LLC Project.',
+    'Copyright © 2025 Jim Lunsford. Software and educational adaptations: AGPL-3.0-or-later. Published books: all rights reserved.',
   );
+  await expect(page.locator('.founder-credit')).toHaveText('A Phoenix 2:33 LLC Project.');
   expect(
     (
       await new AxeBuilder({ page })

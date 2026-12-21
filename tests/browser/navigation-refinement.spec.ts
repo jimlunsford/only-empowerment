@@ -2,7 +2,7 @@ import { openSiteMenu } from './helpers/site-menu';
 import { test, expect } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
-import { founderCopyright } from '../../src/site-footer-content';
+import { founderCopyright, founderCredit } from '../../src/site-footer-content';
 
 const values = ['ownership', 'purpose', 'resilience', 'integrity', 'discipline', 'empowerment'];
 const labels = [
@@ -98,6 +98,7 @@ for (const width of [1440, 390, 320])
         page.getByRole('navigation', { name: 'Your practice' }).getByRole('link'),
       ).toHaveAttribute('href', '#/period/standard');
       await expect(page.locator('.founder-copyright')).toHaveText(founderCopyright);
+      await expect(page.locator('.founder-credit')).toHaveText(founderCredit);
       await expect(
         page.locator('.period-review-notice, .footer-meta, .footer-software, .footer-education'),
       ).toHaveCount(0);

@@ -62,7 +62,7 @@
   font: inherit;
   padding: 0;
 }
-.site-footer.notice-footer .founder-copyright {
+.site-footer.notice-footer :is(.founder-copyright, .founder-credit) {
   font-size: 1.125rem;
   color: #173c34;
 }
@@ -95,7 +95,7 @@
     padding: 28px 20px;
     gap: 22px;
   }
-  .site-footer.notice-footer .founder-copyright {
+  .site-footer.notice-footer :is(.founder-copyright, .founder-credit) {
     font-size: 1.0625rem;
   }
   .site-footer.notice-footer .footer-group a {
@@ -135,7 +135,7 @@
     max-width: none;
     color: #000;
   }
-  .site-footer.notice-footer .founder-copyright {
+  .site-footer.notice-footer :is(.founder-copyright, .founder-credit) {
     font-size: 10pt;
   }
   .site-footer.notice-footer
