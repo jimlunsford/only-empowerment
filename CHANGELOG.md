@@ -1,5 +1,10 @@
 # Changelog
 
+## Vite 8.4.5, 2026-12-21
+
+- Raised the development dependency `vite` from 8.3.5 to 8.4.5 for GHSA-p4f5-76q4-ffq7, which `npm audit` now reports as critical. The advisory concerns Vite's network-exposed development server. The production site is a static build and runs no Vite server, so the live site was not exposed.
+- No application code, copy or presentation changes. The production build still reports version `1.0.0`.
+
 ## 1.0.0 production launch and follow-up, 2026-11-28
 
 - Launched the four-framework site at `9ffca83d6f1629b4b56d6dfdf814bcafa242e239`, with complete static readings, source/checksum metadata, public crawling, and a branded HTTP 404.

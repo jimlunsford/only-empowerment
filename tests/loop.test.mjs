@@ -3,6 +3,7 @@ import { beforeAuditBCopy } from './audit-b-preservation.mjs';
 import { assertApprovedCiWorkflow } from './ci-workflow-preservation.mjs';
 import { beforeBatch2Source } from './batch2-preservation.mjs';
 import assert from 'node:assert/strict';
+import { beforeVite845Source } from './vite-8-4-5-preservation.mjs';
 import { beforeWork73Source } from './work73-preservation.mjs';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
@@ -140,7 +141,11 @@ test('every previously accepted teaching source and dependency/build-security co
       continue;
     }
     const expected = original;
-    assert.equal(beforeWork73Source(readFileSync(path, 'utf8'), path), expected, path);
+    assert.equal(
+      beforeWork73Source(beforeVite845Source(readFileSync(path, 'utf8'), path), path),
+      expected,
+      path,
+    );
   }
   const rebuild = beforeBatch2Source(
     readFileSync('src/Rebuild.tsx', 'utf8'),
