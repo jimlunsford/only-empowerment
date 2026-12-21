@@ -9,6 +9,7 @@ import { loopSectionIds } from '../src/loop-content.ts';
 import { executionTargets, executionScreens, loopSections } from '../src/route-metadata.ts';
 import fontSubsets from '../scripts/font-subsets.json' with { type: 'json' };
 import changes from './fixtures/mobile-performance-changes.json' with { type: 'json' };
+import { beforeVite845Source } from './vite-8-4-5-preservation.mjs';
 import { beforeMobilePerformanceSource } from './mobile-performance-preservation.mjs';
 
 test('lightweight route allowlists exactly match every authored screen and section', () => {
@@ -33,7 +34,7 @@ test('font subsets have content-addressed URLs and retain full original fallback
 
 test('performance changes preserve the prior source exactly and reject unrecognized edits', () => {
   for (const path of Object.keys(changes)) {
-    const source = readFileSync(path, 'utf8');
+    const source = beforeVite845Source(readFileSync(path, 'utf8'), path);
     const original = execFileSync(
       'git',
       ['show', '09403c97d31b64ce6bd5ad45e171b9478fc8c910:' + path],
