@@ -60,7 +60,7 @@ Some historical-looking files remain active inputs: `docs/work53-source/` suppli
 
 ## License
 
-Copyright (C) 2026 Jim Lunsford.
+Copyright (C) 2026 Jim Lunsford. A [Phoenix 2:33 LLC](https://phoenix233.com) Project.
 
 Original application code, build and test code, repository documentation, and the concise lesson adaptations included here are licensed under the **GNU Affero General Public License, version 3 or later (AGPL-3.0-or-later)**. See [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT).
 

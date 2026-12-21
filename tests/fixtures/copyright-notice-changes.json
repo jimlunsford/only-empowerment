@@ -1,0 +1,38 @@
+{
+  "src/site-footer-content.ts": {
+    "beforeSha256": "8cba9732a4cb19b07964e31a79649e890ee5a40d5e03d9260945a9e81ebf0db6",
+    "afterSha256": "5f008c85bf7c46726c15b57e81718bc5496893df2dd657a5afbec3bd36b1beb8",
+    "edits": [
+      {
+        "start": 209,
+        "end": 214,
+        "before": "",
+        "after": "2026 "
+      }
+    ]
+  },
+  "src/SiteNotices.tsx": {
+    "beforeSha256": "205fed445826baecd771121767ee36d33585c4b4ed656f25b53da35e90147f31",
+    "afterSha256": "b334427a1391dbc6002e1a465fdd55a84d544920f1c4cc52e0b304d8191cd8d1",
+    "edits": [
+      {
+        "start": 441,
+        "end": 446,
+        "before": "",
+        "after": "2026 "
+      }
+    ]
+  },
+  "scripts/site-footer.ts": {
+    "beforeSha256": "a11ca5dd76fc8ce2f1c4f7cae34837d35413b986ad965f96db8d37b8a94e03ee",
+    "afterSha256": "a0cbe96cad32130beab5c1db698209c1b5c35ab6739ce5ce1340fedde479f051",
+    "edits": [
+      {
+        "start": 1058,
+        "end": 1063,
+        "before": "",
+        "after": "2026 "
+      }
+    ]
+  }
+}

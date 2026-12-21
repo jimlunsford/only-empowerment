@@ -30,7 +30,7 @@ test('Work 30 A4 and Letter exports preserve six lessons, separate card and scri
     const text = await target.locator('body').innerText();
     expect(
       text.match(
-        /Copyright © Jim Lunsford\. Software and educational adaptations: AGPL-3\.0-or-later\. Published books: all rights reserved\. A Phoenix 2:33 LLC Project\./g,
+        /Copyright © 2026 Jim Lunsford\. Software and educational adaptations: AGPL-3\.0-or-later\. Published books: all rights reserved\. A Phoenix 2:33 LLC Project\./g,
       ),
     ).toHaveLength(1);
     // The root edition also prints Loop's About the source paragraph.
