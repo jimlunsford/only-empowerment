@@ -7,7 +7,7 @@ import { resilienceContent } from '../../src/period-resilience-content';
 import { integrityContent } from '../../src/period-integrity-content';
 import { disciplineContent } from '../../src/period-discipline-content';
 import { empowermentContent } from '../../src/period-empowerment-content';
-import { founderCopyright } from '../../src/site-footer-content';
+import { founderCopyright, founderCredit } from '../../src/site-footer-content';
 
 const values = ['ownership', 'purpose', 'resilience', 'integrity', 'discipline', 'empowerment'];
 const ownership = periodValues[0].lesson;
@@ -55,14 +55,17 @@ const fits = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 async function notices(page: Page) {
   await expect(page.getByRole('contentinfo')).toHaveCount(1);
-  const line = page.locator('.founder-copyright');
+  const line = page.locator('.founder-copyright'),
+    credit = page.locator('.founder-credit');
   await expect(line).toHaveText(founderCopyright);
-  await expect(line.getByRole('link')).toHaveText(['Jim Lunsford', 'Phoenix 2:33 LLC']);
+  await expect(credit).toHaveText(founderCredit);
+  await expect(line.getByRole('link')).toHaveText(['Jim Lunsford']);
+  await expect(credit.getByRole('link')).toHaveText(['Phoenix 2:33 LLC']);
   await expect(line.getByRole('link', { name: 'Jim Lunsford', exact: true })).toHaveAttribute(
     'href',
     'https://jimlunsford.com/',
   );
-  await expect(line.getByRole('link', { name: 'Phoenix 2:33 LLC', exact: true })).toHaveAttribute(
+  await expect(credit.getByRole('link', { name: 'Phoenix 2:33 LLC', exact: true })).toHaveAttribute(
     'href',
     'https://phoenix233.com/',
   );

@@ -2,7 +2,8 @@ import { periodExercise, periodBook } from './period-content.ts';
 
 export type FooterBuild = { version: string; commit: string; source: string; dirty: boolean };
 export const founderCopyright =
-  'Copyright © 2026 Jim Lunsford. Software and educational adaptations: AGPL-3.0-or-later. Published books: all rights reserved. A Phoenix 2:33 LLC Project.';
+  'Copyright © 2025 Jim Lunsford. Software and educational adaptations: AGPL-3.0-or-later. Published books: all rights reserved.';
+export const founderCredit = 'A Phoenix 2:33 LLC Project.';
 export const founderLinks = {
   author: 'https://jimlunsford.com/',
   books: 'https://jimlunsford.com/books/',

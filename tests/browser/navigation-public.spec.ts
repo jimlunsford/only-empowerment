@@ -1,5 +1,5 @@
 import { openSiteMenu } from './helpers/site-menu';
-import { founderCopyright } from '../../src/site-footer-content';
+import { founderCopyright, founderCredit } from '../../src/site-footer-content';
 import { test, expect, type Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
@@ -154,7 +154,8 @@ test('all public and retired hash routes retain educational navigation without l
       'href',
       'https://jimlunsford.com/',
     );
-    await expect(footer(page).locator('.founder-copyright a').nth(1)).toHaveAttribute(
+    await expect(footer(page).locator('.founder-credit')).toHaveText(founderCredit);
+    await expect(footer(page).locator('.founder-credit a')).toHaveAttribute(
       'href',
       'https://phoenix233.com/',
     );

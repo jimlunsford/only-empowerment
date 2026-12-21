@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import changes from './fixtures/homepage-positioning-band-changes.json' with { type: 'json' };
 import { beforeVite845Source } from './vite-8-4-5-preservation.mjs';
 import { beforeCopyrightNoticeSource } from './copyright-notice-preservation.mjs';
+import { beforeFooterCreditSource } from './footer-credit-preservation.mjs';
 import { beforeHomepagePositioningSource } from './homepage-positioning-preservation.mjs';
 const base = 'a9d7e9d5549fac250ccba7d0653b5d92904f1065';
 
@@ -47,7 +48,7 @@ test('homepage positioning and About integration accept only pinned edits and pr
       continue;
     }
     const source = beforeCopyrightNoticeSource(
-      beforeVite845Source(readFileSync(path, 'utf8'), path),
+      beforeVite845Source(beforeFooterCreditSource(readFileSync(path, 'utf8'), path), path),
       path,
     );
     const original = execFileSync('git', ['show', base + ':' + path], {

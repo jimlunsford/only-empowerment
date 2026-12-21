@@ -5,12 +5,13 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import bookLinkChanges from './fixtures/book-links-changes.json' with { type: 'json' };
 import { beforeCopyrightNoticeSource } from './copyright-notice-preservation.mjs';
+import { beforeFooterCreditSource } from './footer-credit-preservation.mjs';
 import { beforeBookLinksSource } from './book-links-preservation.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { staticFooter } from '../scripts/site-footer.ts';
 import { privacyReading } from '../scripts/privacy-reading.ts';
-import { founderCopyright, footerBuildNotice } from '../src/site-footer-content.ts';
+import { founderCopyright, founderCredit, footerBuildNotice } from '../src/site-footer-content.ts';
 const build = {
   version: '1.0.0-rc.3',
   commit: 'a'.repeat(40),
@@ -23,6 +24,10 @@ test('footer keeps exact founder links and separates app links from script-free 
   assert.equal(
     html.match(/<p class="founder-copyright">(.*?)<\/p>/)[1].replace(/<[^>]*>/g, ''),
     founderCopyright,
+  );
+  assert.equal(
+    html.match(/<p class="founder-credit">(.*?)<\/p>/)[1].replace(/<[^>]*>/g, ''),
+    founderCredit,
   );
   assert.match(html, /href="https:\/\/jimlunsford.com\/">Jim Lunsford<\/a>/);
   assert.match(html, /href="https:\/\/phoenix233.com\/">Phoenix 2:33 LLC<\/a>/);
@@ -78,7 +83,7 @@ test('Books footer uses the canonical catalog URL and safe new-tab attributes', 
 test('book-link preservation pins every changed source and rejects incidental edits', () => {
   for (const [path, change] of Object.entries(bookLinkChanges)) {
     const source = beforeAuditBSource(
-      beforeCopyrightNoticeSource(readFileSync(path, 'utf8'), path),
+      beforeCopyrightNoticeSource(beforeFooterCreditSource(readFileSync(path, 'utf8'), path), path),
       path,
     );
     const original = execFileSync(
