@@ -1,5 +1,11 @@
 # Changelog
 
+## Copyright notice, 2026-12-21
+
+- The footer's copyright line now carries the year: `Copyright © 2026 Jim Lunsford. Software and educational adaptations: AGPL-3.0-or-later. Published books: all rights reserved. A Phoenix 2:33 LLC Project.` Markup and links are unchanged.
+- The README's License section carries the credit line, `A Phoenix 2:33 LLC Project.`, linked to phoenix233.com.
+- Package version stays `1.0.0` (the production build requires it); the installed commit changes. Past footer text in `tests/fixtures/` is history and is untouched.
+
 ## Vite 8.4.5, 2026-12-21
 
 - Raised the development dependency `vite` from 8.3.5 to 8.4.5 for GHSA-p4f5-76q4-ffq7, which `npm audit` now reports as critical. The advisory concerns Vite's network-exposed development server. The production site is a static build and runs no Vite server, so the live site was not exposed.

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import bookLinkChanges from './fixtures/book-links-changes.json' with { type: 'json' };
+import { beforeCopyrightNoticeSource } from './copyright-notice-preservation.mjs';
 import { beforeBookLinksSource } from './book-links-preservation.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -76,7 +77,10 @@ test('Books footer uses the canonical catalog URL and safe new-tab attributes', 
 
 test('book-link preservation pins every changed source and rejects incidental edits', () => {
   for (const [path, change] of Object.entries(bookLinkChanges)) {
-    const source = beforeAuditBSource(readFileSync(path, 'utf8'), path);
+    const source = beforeAuditBSource(
+      beforeCopyrightNoticeSource(readFileSync(path, 'utf8'), path),
+      path,
+    );
     const original = execFileSync(
       'git',
       ['show', '46918ff1b305aa26e96f8cc0e2c241a073dbef32:' + path],
