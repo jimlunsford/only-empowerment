@@ -2,7 +2,7 @@
 
 ## Production checkpoint, November 28, 2026
 
-The live four-framework site uses `044a577f3c8188b610264f704f6ec21019093cd7`, version `1.0.0`, production presentation. Its sitemap contains the homepage and 14 `/read/*.html` documents. `dev.onlyempowerment.com` is retired. This guide describes preparing and verifying a later artifact; it does not authorize activation or change the live identity when documentation is updated.
+The live four-framework site uses version `1.0.0`, production presentation. Its [build.json](https://onlyempowerment.com/build.json) names the exact commit it runs. Its sitemap contains the homepage and 14 `/read/*.html` documents. `dev.onlyempowerment.com` is retired. This guide describes preparing and verifying a later artifact; it does not authorize activation or change the live identity when documentation is updated.
 
 The initial production launch used `9ffca83d6f1629b4b56d6dfdf814bcafa242e239`; later accepted deployments added editorial, About/contact, SEO/static-reading, and mobile performance improvements. See [CHANGELOG](../CHANGELOG.md).
 

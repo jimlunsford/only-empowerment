@@ -2,7 +2,7 @@
 
 ## Current workflow, November 28, 2026
 
-Only Empowerment is the live four-framework static site described in [README](../README.md). Production is recorded at `044a577f3c8188b610264f704f6ec21019093cd7`. Start new work from verified remote main; the live commit and later documentation commits may differ. `dev.onlyempowerment.com` is retired.
+Only Empowerment is the live four-framework static site described in [README](../README.md). The live site's [build.json](https://onlyempowerment.com/build.json) names the exact commit it runs. Start new work from verified remote main, which may be ahead of the live commit. `dev.onlyempowerment.com` is retired.
 
 Use Node 24 (`.nvmrc`), npm, and the committed lockfile. Keep credentials, real private responses, and infrastructure records out of Git. Tests and review captures use synthetic inputs.
 

@@ -2,7 +2,7 @@
 
 ## Current applicability, November 28, 2026
 
-Production is live at `044a577f3c8188b610264f704f6ec21019093cd7`, package version `1.0.0`, as an accepted untagged production build. `dev.onlyempowerment.com` is retired. The RC gates below describe the earlier six-tool release-candidate process, not the operating sequence for the live four-framework site.
+Production is live with package version `1.0.0`, as an accepted untagged production build. Its [build.json](https://onlyempowerment.com/build.json) names the exact commit. `dev.onlyempowerment.com` is retired. The RC gates below describe the earlier six-tool release-candidate process, not the operating sequence for the live four-framework site.
 
 Use [RELEASE-STANDARD.md](RELEASE-STANDARD.md), [PRODUCTION-BUILD.md](PRODUCTION-BUILD.md), and [TESTING.md](TESTING.md) for current work. Local staging presentation and CI artifacts remain active; the old live-host verification input must stay false. No deployment or tag creation follows from changing these docs.
 

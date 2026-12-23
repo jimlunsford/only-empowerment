@@ -10,7 +10,7 @@ Do not modify infrastructure or production through a feature PR without its own 
 
 ## Current source and verification
 
-Use the latest verified main as the base for a short branch. Production is recorded at `044a577f3c8188b610264f704f6ec21019093cd7` on November 28, 2026; a later source/documentation commit does not itself deploy the site. Keep dated evidence and historical hashes intact. Files such as `docs/work53-source/`, preservation manifests, source maps, and old-named test helpers still have active consumers.
+Use the latest verified main as the base for a short branch. The live site's [build.json](https://onlyempowerment.com/build.json) names the exact commit it runs; a later source/documentation commit does not itself deploy the site. Keep dated evidence and historical hashes intact. Files such as `docs/work53-source/`, preservation manifests, source maps, and old-named test helpers still have active consumers.
 
 Run type checking, formatting, unit tests, and relevant checks for the change. PR/main CI runs desktop/mobile Chromium; manual, weekly, and tag runs add Firefox and WebKit. Local staging presentation remains a regression target, but `dev.onlyempowerment.com` is retired. Leave live-staging verification disabled. Explain any testing limits and preserve privacy, no-JavaScript reading, print, and keyboard behavior.
 

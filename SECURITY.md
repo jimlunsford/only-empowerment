@@ -14,6 +14,6 @@ Future production Google Analytics requires explicit approval, privacy/CSP revie
 
 Do not open a public issue containing private responses, credentials, or an exploit that exposes users. GitHub private vulnerability reporting was verified enabled on 2026-09-16; that is a historical verification, not a new settings audit. Use the repository's Security tab and **Report a vulnerability** to submit a private report. Keep any reproduction synthetic and omit real tool answers or unrelated secrets. No guaranteed response time is currently promised.
 
-Production checkpoint, November 28, 2026: `044a577f3c8188b610264f704f6ec21019093cd7`, version `1.0.0`. Review current main for source changes and identify the actual deployed commit when reporting a production issue. `dev.onlyempowerment.com` is retired and must not be used as an acceptance target. Local staging presentation is still tested in CI.
+The live site's [build.json](https://onlyempowerment.com/build.json) names the exact commit it runs. Review current main for source changes, and give that deployed commit when reporting a production issue. `dev.onlyempowerment.com` is retired and must not be used as an acceptance target. Local staging presentation is still tested in CI.
 
 See [privacy architecture](docs/PRIVACY-ARCHITECTURE.md) and [release guidance](docs/RELEASE-STANDARD.md). Hosting logs, browser recovery, clipboard/PDF copies, and device backups are outside app deletion. Memory-only state is not an encrypted vault or a secure-erasure promise.
