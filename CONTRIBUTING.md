@@ -15,3 +15,11 @@ Use the latest verified main as the base for a short branch. Production is recor
 Run type checking, formatting, unit tests, and relevant checks for the change. PR/main CI runs desktop/mobile Chromium; manual, weekly, and tag runs add Firefox and WebKit. Local staging presentation remains a regression target, but `dev.onlyempowerment.com` is retired. Leave live-staging verification disabled. Explain any testing limits and preserve privacy, no-JavaScript reading, print, and keyboard behavior.
 
 A contribution does not authorize pushing, merging, tagging, or deploying beyond the owner's task scope. Production activation follows the separately approved [release procedure](docs/RELEASE-STANDARD.md).
+
+## README
+
+`README.md` follows the README standard Jim's public projects share. Its sections are, in order: a title and an opening paragraph, Screenshots, What It Does, How It Was Built, Run It, Status, Documents, License and Credits, and About the Maintainer. Headings are in title case, there are no em or en dashes, and every claim is true at the commit it ships in.
+
+A change to anything the README states updates the README in the same pull request: a version, a requirement, a feature, a command, or a file or heading it links. `tests/readme.test.mjs` checks what it can on every pull request. It can't tell whether a sentence is true, so the reviewer does.
+
+The screenshots in `docs/images/` come from a local production build, at 1440 and 390 pixels wide, with nothing typed in. When a screen they show changes, take them again and update their alt text. How It Was Built counts commits up to a named commit, so change the commit, its date, and the counts together.
