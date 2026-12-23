@@ -41,7 +41,7 @@ You can start with any framework. None of them requires another.
 
 Jim Lunsford directs the project. The four frameworks are his. He decides what the app teaches and what each change must do, and he approves every merge and every release to the live site. AI tools write the code and the documents. By the Git history of `main` at commit `f927e21` (December 21, 2026), 246 commits:
 
-- **ChatGPT and Codex (OpenAI)**, September 16 to November 28, 2026: 140 commits written with ChatGPT and committed under Jim's name, and 49 authored by Codex.
+- **ChatGPT and Codex (OpenAI)**, September 16 to November 28, 2026: 189 commits, 140 under Jim's name and 49 authored by Codex. The project [began in ChatGPT](https://jimlunsford.com/when-my-repository-became-part-of-the-ais-memory/). The Git history doesn't say which tool wrote each of the 140.
 - **Claude (Anthropic), through Claude Code**, December 21, 2026: 4 commits.
 - **Merges:** 53 merge commits, from September 16 to December 21, 2026.
 
