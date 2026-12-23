@@ -318,6 +318,9 @@ test('Back, Forward, skip, route exit, refresh, restart and modified links respe
   await screen(page).getByRole('button', { name: option.label, exact: true }).click();
   await openSiteMenu(page);
   await page.locator('.site-header a[href="#/loop"]:visible').click();
+  // The workshop closes only once the next page has loaded. Wait for it, or
+  // Back cancels the visit and the choice is rightly still there.
+  await expect(page.locator('.loop-experience h1')).toBeVisible();
   await page.goBack();
   await expect(screen(page).locator('[aria-pressed="true"]')).toHaveCount(0);
   await screen(page).getByRole('button', { name: option.label, exact: true }).click();

@@ -2,7 +2,7 @@
 
 ## Current verification, November 28, 2026
 
-Test meaningful user behavior and trust boundaries across the four frameworks, About/privacy pages, and static readings. Current source is based on production commit `044a577f3c8188b610264f704f6ec21019093cd7`; dated phase records are not current acceptance results. Use synthetic content only.
+Test meaningful user behavior and trust boundaries across the four frameworks, About/privacy pages, and static readings. Dated phase records are not current acceptance results. Use synthetic content only.
 
 ```sh
 npm ci

@@ -2,7 +2,7 @@
 
 ## Current production lifecycle, November 28, 2026
 
-Feature branch, reviewed PR and selected CI tier, accepted main, independently verified production artifact, explicitly authorized activation, and deployed verification. Main is accepted source, not an automatic deploy. Production is at `044a577f3c8188b610264f704f6ec21019093cd7`, version `1.0.0`; later documentation commits do not relabel that installed build.
+Feature branch, reviewed PR and selected CI tier, accepted main, independently verified production artifact, explicitly authorized activation, and deployed verification. Main is accepted source, not an automatic deploy. Production is version `1.0.0`, and its [build.json](https://onlyempowerment.com/build.json) names the exact commit; later documentation commits do not relabel that installed build.
 
 `dev.onlyempowerment.com` is retired. Local review and CI still build the staging presentation. The retained manual live-staging workflow option must remain false. Historical candidate exceptions below do not authorize recreating the host, rerunning old deployment scripts, or making infrastructure changes.
 

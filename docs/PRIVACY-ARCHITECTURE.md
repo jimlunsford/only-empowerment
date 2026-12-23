@@ -2,7 +2,7 @@
 
 ## Current four-framework contract, November 28, 2026
 
-Production at `044a577f3c8188b610264f704f6ec21019093cd7` has no accounts, tracking, analytics, cookies, AI service, answer-submission endpoint, or server-side answer storage. The public privacy copy is shared by enhanced and static reading pages. Fonts and runtime assets are hosted locally. `dev.onlyempowerment.com` is retired.
+Production has no accounts, tracking, analytics, cookies, AI service, answer-submission endpoint, or server-side answer storage. The public privacy copy is shared by enhanced and static reading pages. Fonts and runtime assets are hosted locally. `dev.onlyempowerment.com` is retired.
 
 The optional PERIOD Standard Card keeps its draft in application memory during ordinary in-site navigation in the same tab. Reload/close discards it. The Discipline Loop example and Pure Execution Mode workshop use fixed illustrative choices, not personal answer fields; resetting, leaving the relevant experience, or reloading discards those choices. Other optional learning interactions remain in the page. No current draft or practice result is saved to localStorage, sessionStorage, IndexedDB, or a service worker.
 
